@@ -11,6 +11,6 @@ This is the Phase 6 development source snapshot. Its offline policy tests and re
 
 ## Attribution
 
-The Phoenix AI integration code is from [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI). Its existing [license](Phoenix%20AI/LICENSE) is preserved with the reused material. Third-party notices are retained alongside the sources. Model, AMD toolchain and external runtime terms remain with their respective providers. This preview makes no new license grant for other material.
+The Phoenix AI integration code is from [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI). Its existing [license](Phoenix%20AI/LICENSE) is preserved with the reused material. The XDNA 1 chat and dictation work in the reused Phoenix AI material builds on [Abhiram Jayasankar’s Ryzen AI NPU Lab](https://github.com/AbhiramJayasankar/ryzenai-npu-lab/tree/a9531b87b770fd3142164b61254fb6f74fed2d22). Its [upstream MIT notice](Phoenix%20AI/LICENSES/ryzenai-npu-lab.txt) remains with the reused material. The [Phoenix AI reference index](https://github.com/MirakSalama/Phoenix-AI/blob/main/REFERENCES.md) records additional upstream projects, libraries, models, and research references. Model, AMD toolchain and external runtime terms remain with their respective providers. This preview makes no new license grant for other material.
 
 The development target is AMD XDNA 1 on Windows, tested locally on a Ryzen 5 8645HS. This is an independent project.
