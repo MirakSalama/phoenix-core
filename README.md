@@ -2,7 +2,7 @@
 
 **Local text and vision inference on first-generation AMD Ryzen AI NPUs.** Phoenix Core is a Windows development runtime for XDNA 1. Phoenix Flow picks a validated execution plan for each workload. Phoenix Breath checks whether the request and its answer will fit before the NPU begins processing the prompt.
 
-[Project overview](https://miraksalama.github.io/phoenix-core/) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/) · [Phase 6 results](Phoenix%20Core/qa/PHASE6.md) · [Research archive](https://github.com/MirakSalama/xdna-first-gen-is-alive)
+[Personal website](https://miraksalama.github.io/) · [Project page](https://miraksalama.github.io/phoenix-core/) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/) · [Phase 6 results](Phoenix%20Core/qa/PHASE6.md) · [Research archive](https://github.com/MirakSalama/xdna-first-gen-is-alive)
 
 ## What happens when you ask a question?
 
