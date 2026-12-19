@@ -40,3 +40,7 @@ This is a **source preview**. A clone alone cannot run hardware inference. The l
 ## Repository scope
 
 This snapshot preserves the sibling project layout so imports and integrity checks keep their original meaning. It omits trained weights, external application packages, proprietary runtimes, generated binaries, personal sessions, raw machine logs and mutable local caches. Some historical QA notes refer to files kept on the development machine. See [publication notes](PUBLICATION.md) for attribution and limits.
+
+## Credits and license scope
+
+Phoenix AI’s initial XDNA 1 chat and dictation work builds on [Abhiram Jayasankar’s Ryzen AI NPU Lab](https://github.com/AbhiramJayasankar/ryzenai-npu-lab/tree/a9531b87b770fd3142164b61254fb6f74fed2d22). The derived XRT submission layer, device-program design, and LFM2.5 model runner remain under [`Phoenix AI/experiments`](Phoenix%20AI/experiments). The [upstream MIT notice](Phoenix%20AI/LICENSES/ryzenai-npu-lab.txt) and the [original Phoenix AI license](Phoenix%20AI/LICENSE) are preserved with that material. This source preview does not grant a repository-wide license. See [publication and attribution notes](PUBLICATION.md) for the scope and upstream references.
