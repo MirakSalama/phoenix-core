@@ -1,0 +1,148 @@
+[
+  {
+    "pid": 13120,
+    "cache": "miss",
+    "load_s": 0.8634325000093668,
+    "wall_s": 15.277733699993405,
+    "peak_worker_mib": 984.046875,
+    "columns": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 20,
+    "first_ms": 1087.6663000017288,
+    "ms": 1128.28069999523,
+    "cache_read_tokens": 0,
+    "image_cached": true,
+    "vision_ms": 0,
+    "calls": 0,
+    "decode_tps": 49.24361803498334,
+    "input_tokens": 93,
+    "flow": {
+      "workload": "vision-language",
+      "scenario": "cached-image",
+      "stages": [
+        {
+          "program": "vl",
+          "tiles": 8,
+          "strategy": "visual-decode",
+          "prefix": "fresh"
+        }
+      ]
+    },
+    "matched": 3
+  },
+  {
+    "pid": 13120,
+    "cache": "resident",
+    "load_s": 0,
+    "wall_s": 0.5017365999956382,
+    "peak_worker_mib": 984.046875,
+    "columns": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 20,
+    "first_ms": 252.32759999926202,
+    "ms": 293.20629999710945,
+    "cache_read_tokens": 95,
+    "image_cached": true,
+    "vision_ms": 0,
+    "calls": 0,
+    "decode_tps": 48.92523490486035,
+    "input_tokens": 20,
+    "flow": {
+      "workload": "vision-language",
+      "scenario": "follow-up",
+      "stages": [
+        {
+          "program": "vl",
+          "tiles": 8,
+          "strategy": "visual-decode",
+          "prefix": "live"
+        }
+      ]
+    },
+    "matched": 3
+  },
+  {
+    "pid": 31784,
+    "cache": "resident",
+    "load_s": 0.8633230999985244,
+    "wall_s": 12.69811910000135,
+    "peak_worker_mib": 984.04296875,
+    "columns": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 20,
+    "first_ms": 10542.246700002579,
+    "ms": 10602.864399996179,
+    "cache_read_tokens": 0,
+    "image_cached": false,
+    "vision_ms": 9453.935799996543,
+    "vision_peak_mib": 311.28515625,
+    "calls": 909,
+    "decode_tps": 49.490495355593424,
+    "input_tokens": 93,
+    "flow": {
+      "workload": "vision-language",
+      "scenario": "new-image",
+      "stages": [
+        {
+          "program": "vl-image",
+          "tiles": 20,
+          "strategy": "reuse-projections"
+        },
+        {
+          "program": "vl",
+          "tiles": 8,
+          "strategy": "visual-decode",
+          "prefix": "fresh"
+        }
+      ]
+    },
+    "matched": 4
+  },
+  {
+    "pid": 31784,
+    "cache": "resident",
+    "load_s": 0,
+    "wall_s": 0.5130602999997791,
+    "peak_worker_mib": 984.04296875,
+    "columns": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 20,
+    "first_ms": 252.44219999876805,
+    "ms": 293.90540000167675,
+    "cache_read_tokens": 96,
+    "image_cached": true,
+    "vision_ms": 0,
+    "calls": 0,
+    "decode_tps": 48.23554380413709,
+    "input_tokens": 20,
+    "flow": {
+      "workload": "vision-language",
+      "scenario": "follow-up",
+      "stages": [
+        {
+          "program": "vl",
+          "tiles": 8,
+          "strategy": "visual-decode",
+          "prefix": "live"
+        }
+      ]
+    },
+    "matched": 3
+  }
+]

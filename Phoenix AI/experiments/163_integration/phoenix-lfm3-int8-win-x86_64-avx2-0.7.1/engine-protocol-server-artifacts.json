@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "runtime_kind": "llama-server",
+  "executable_relative_path": "llama-server.exe",
+  "files": [
+    {
+      "relative_path": "ggml-base.dll",
+      "executable": false
+    },
+    {
+      "relative_path": "ggml-cpu.dll",
+      "executable": false
+    },
+    {
+      "relative_path": "ggml-vulkan.dll",
+      "executable": false
+    },
+    {
+      "relative_path": "ggml_llamacpp.dll",
+      "executable": false
+    },
+    {
+      "relative_path": "llama-common.dll",
+      "executable": false
+    },
+    {
+      "relative_path": "llama-server-impl.dll",
+      "executable": false
+    },
+    {
+      "relative_path": "llama-server.exe",
+      "executable": true
+    },
+    {
+      "relative_path": "llama.dll",
+      "executable": false
+    },
+    {
+      "relative_path": "mtmd.dll",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-12288x1536x128.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-12288x1536x128.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-12288x1536x256.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-12288x1536x256.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-1536x6144x128.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-1536x6144x128.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-1536x6144x256.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-1536x6144x256.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-2048x7680x128.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-2048x7680x128.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-2048x7680x256.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-2048x7680x256.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-2560x960x128.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-2560x960x128.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-6144x1536x128.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-6144x1536x128.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-6144x1536x256.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-6144x1536x256.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-7680x2048x128.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-7680x2048x128.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-7680x2048x256.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/prefill-7680x2048x256.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/resident-12288x1536x128.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/resident-12288x1536x128.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/resident-12288x1536x256.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/resident-12288x1536x256.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/resident-1536x6144x128.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/resident-1536x6144x128.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/resident-1536x6144x256.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/resident-1536x6144x256.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/resident-6144x1536x128.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/resident-6144x1536x128.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/resident-6144x1536x256.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/resident-6144x1536x256.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/resident-7680x2048x128.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/resident-7680x2048x128.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/resident-7680x2048x256.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/resident-7680x2048x256.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-1024.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-128.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-1536.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-16384.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-2048.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-256.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-2560.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-3072.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-32768.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-384.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-4096.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-49152.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-512.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-6144.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-65536.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-768.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-8192.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/stream-gemv.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "ggml-phoenix.dll",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/bonsai-q1-3072x5120.xclbin",
+      "executable": false
+    },
+    {
+      "relative_path": "programs/bonsai-q1-3072x5120.bin",
+      "executable": false
+    },
+    {
+      "relative_path": "amd-icd.txt",
+      "executable": false
+    },
+    {
+      "relative_path": "phoenix-auto.exe",
+      "executable": true
+    },
+    {
+      "relative_path": "bridge.py",
+      "executable": false
+    },
+    {
+      "relative_path": "portable.txt",
+      "executable": false
+    }
+  ]
+}

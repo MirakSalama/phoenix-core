@@ -1,0 +1,42 @@
+# Phoenix Core
+
+**Local text and vision inference on first-generation AMD Ryzen AI NPUs.** Phoenix Core is a Windows development runtime for XDNA 1. Phoenix Flow picks a validated execution plan for each workload. Phoenix Breath checks whether the request and its answer will fit before the NPU begins processing the prompt.
+
+[Project overview](https://miraksalama.github.io/phoenix-core/) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/) · [Phase 6 results](Phoenix%20Core/qa/PHASE6.md) · [Research archive](https://github.com/MirakSalama/xdna-first-gen-is-alive)
+
+## What happens when you ask a question?
+
+A cold greeting can run on LFM 2.5 230M using eight tiles. A substantive question moves to LFM3 1.7B on twenty tiles. Follow-ups reuse the resident LFM3 worker. In the [terminal check](Phoenix%20Core/terminal6.py), the host handled a correction, held an oversized prompt, and answered the next question without reloading LFM3.
+
+The CPU handles scheduling, tokenization, I/O and verification. The validated paths run model arithmetic on the NPU. An optional CPU-based D1 adviser is disabled in the NPU-only terminal launcher. Unsupported models and operations are rejected.
+
+## Where did the time go?
+
+Two tasks in a six-task LFM3 replay contained three copies of the same source. Phase 6 kept one copy of each identical source and text pair. **Total response time fell from 13.869 to 10.149 seconds.** Uncached input fell from 548 to 372 tokens. Peak worker memory was 2,016.6 MiB in both runs.
+
+All six visible answers matched the previous engine. Five met the strict reference wording. One returned “South gate” when the request asked for the direction alone. The tests used a Ryzen 5 8645HS in Performance mode with a warm worker and twelve-token answer caps. The two duplicated inputs accounted for most of the gain. Raw decoding speed and general model quality need separate measurements.
+
+[Review the measurements](Phoenix%20Core/qa/comparison6.json) · [Read the test design](Phoenix%20Core/compare6.py)
+
+## Start without a model
+
+Use Python 3.12 on Windows from the repository root. The report reads saved measurements. The policy tests exercise budgeting, handoffs, autonomy limits and terminal rendering without loading any model.
+
+```powershell
+python -B "Phoenix Core/review6.py"
+python -m pip install -r requirements-policy.txt
+python -B "Phoenix Core/check6.py"
+```
+
+## Run on an NPU
+
+This is a **source preview**. A clone alone cannot run hardware inference. The live harness uses AMD XRT, the matching Phoenix portable Python environment, verified model exports, compiled device programs and calibration fixtures. Several paths still refer to the original Windows development layout. The [runtime guide](Phoenix%20Core/README.md) describes those inputs and their locations. Keep the original model and program verification checks enabled.
+
+- [Core and Flow](Phoenix%20Core/) own resident model sessions, scheduling, input validation and XRT partition checks. Text adapters cover LFM 2.5 230M and 350M, LFM3 1.7B and Gemma 4 E2B. Separate vision paths cover YOLOv8, LFM2-VL 450M and luma denoising.
+- [Phoenix Intelligence](Phoenix%20Core/intelligence.py) deduplicates explicitly sourced evidence and checks the token budget. Guided is the default. Assisted and independent modes require reviewed evidence. No policy can grant new permissions.
+- [Local API](npu-openai/README.md) serves text on loopback. The development tests used the OpenAI and Ollama SDKs, OpenCode, llama.cpp in client mode, an LM Studio REST format and a Bionic development launcher. There is no general GGML device backend here.
+- [Terminal](Phoenix%20AI/apps/phoenix_terminal/) and [WinUI](Phoenix%20AI/apps/npu_chat_winui/) contain the client changes. [Device work](Phoenix%20AI/experiments/) includes the relevant calibration code, kernel sources and selected fixtures. The host owns test execution and edit approval. Run repairs only in a trusted project.
+
+## Repository scope
+
+This snapshot preserves the sibling project layout so imports and integrity checks keep their original meaning. It omits trained weights, external application packages, proprietary runtimes, generated binaries, personal sessions, raw machine logs and mutable local caches. Some historical QA notes refer to files kept on the development machine. See [publication notes](PUBLICATION.md) for attribution and limits.

@@ -1,0 +1,21 @@
+{
+  "control_s": 66.25505549999798,
+  "resident_s": 65.94119159998809,
+  "control_load_s": 2.6095150999972248,
+  "resident_load_s": 3.005830199996126,
+  "control_first_s": 3.074967670001206,
+  "resident_first_s": 3.0769855600003213,
+  "control_tps": 14.533631687019671,
+  "resident_tps": 14.671412060975175,
+  "control_peak_mib": 2016.296875,
+  "resident_peak_mib": 2016.34375,
+  "resident_final_mib": 1880.38671875,
+  "caller_total_s": 80.59952769998927,
+  "planning_ms": 3647.8843000004417,
+  "verification_ms": 3995.333099999698,
+  "cache": "miss",
+  "weights": "hit",
+  "matched_tokens": 526,
+  "matched_turns": 10,
+  "restored": "default"
+}

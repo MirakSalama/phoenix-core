@@ -1,0 +1,61 @@
+{
+  "openai": {
+    "device": "Phoenix NPU1",
+    "flow": {
+      "workload": "text",
+      "scenario": "independent",
+      "stages": [
+        {
+          "program": "lfm3",
+          "tiles": 20,
+          "strategy": "shared-int8",
+          "prefix": "fresh",
+          "prefill": "four-token"
+        }
+      ]
+    },
+    "breath": {
+      "worker": "lfm3",
+      "task": "direct",
+      "mode": "guided",
+      "workers": 1,
+      "profile": "lfm3/3457635856-1794171370194182900/text-v1/direct",
+      "state": "incomplete",
+      "duplicates": 0,
+      "evaluation": false,
+      "omitted": 0,
+      "retries": 0,
+      "capacity": 1024,
+      "input": 182,
+      "reserved_reply": 2,
+      "tools": 0,
+      "step": 0,
+      "margin": 32,
+      "available": 808,
+      "shortfall": 0,
+      "level": "green",
+      "action": "check completion",
+      "estimated": false,
+      "uncached": 182,
+      "cached": 0,
+      "generated": 2,
+      "elapsed_ms": 4093.77,
+      "peak_worker_mib": 2016.72265625
+    },
+    "decode_tokens_per_s": 16.9,
+    "time_to_first_token_s": 3.813,
+    "cache_read_tokens": 0,
+    "generated_ids": [
+      43810,
+      18524
+    ]
+  },
+  "sse": true,
+  "ollama": true,
+  "lm_rest": true,
+  "llama_tokenizer": true,
+  "folder": "1797674889562487500",
+  "calls": 10,
+  "pid": 21028,
+  "tiles": 20
+}

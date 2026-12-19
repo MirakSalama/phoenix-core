@@ -1,0 +1,14 @@
+{
+  "model": "yolo",
+  "tiles": 20,
+  "load_s": 0.08338109999931476,
+  "peak_mib": 250.43359375,
+  "rows": [
+    {
+      "case": "zidane",
+      "ms": 11713.974999998754,
+      "sha": "3401b9c2ff7142514755ffa0d14ac6d4eb4c894d967bc58253a1db26ff95d67a",
+      "calls": 1642
+    }
+  ]
+}

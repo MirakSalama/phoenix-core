@@ -1,0 +1,151 @@
+{
+  "lfm350": {
+    "tiles": 8,
+    "context": 256,
+    "evidence": "203",
+    "reference": {
+      "prompt": "What is the capital of France? Answer in a short sentence.",
+      "limit": 24,
+      "expected": [
+        41677
+      ]
+    },
+    "bindings": {
+      "experiments/npu_direct.py": "529999f299911160985379c5e2e4004c771c9b490e6d4e38bf24fade326e4258",
+      "dist/Phoenix-AI-Portable-win-x64/App/runtime/python/python.exe": "7ca1fc9f002fb9f26922e7863c854157f8ed5846eb8180f85aabc9fff464f099",
+      "experiments/lfm25_x8.py": "c11f5fe826388c2c55822433d19716e3a51ddf8bb9552804566ab8066c2e9028",
+      "experiments/lfm25_checkpoint.py": "6de8ef696db990bc8da8e8b97bb7aa5df399af062901beb2339c5143ed0b6f99",
+      "experiments/lfm25_x8_model.py": "9a8ad386b1d92f85413fdeee2509106fb575749c87589aa2bbdf94deaf5e2eab",
+      "experiments/phoenix_paths.py": "14e0f26d1eceed3501cc06cc337b8169cbd3de25a94725eac32333c72a04bd20",
+      "experiments/010_lfm25_npu_chat.py": "ab0214683f9251724e71ce00bce056aa235916fbfe16200d5b96599c5e242f84",
+      "experiments/local_context.py": "ec2156401f09a040046c454a489bff6b4c63f5410c59383c5f75817a6f12029d",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/model.safetensors": "1c9c77a4471a7f590f85240f74ed1fc26df7fbde88c3006724e2f93ca993ea4e",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/tokenizer.json": "df1d8d5ec5d091b460562ffd545e4a5e91d17d4a0db7ebe733be34ed374377bd",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/decode-64-body.xclbin": "d520e9c5aea84e7a12ee54bc61b534ea8afa53d773aa43556c95e2376b17d091",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/decode-64-body.bin": "07b392425c9659931a80c579e9f9cff611e6e2eca1e05f40a2f992352efa2ac5",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/decode-64-head.xclbin": "4b26cda143de9aba57dd96ad5d7d5131273129497126f004e424282d2cab9a82",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/decode-64-head.bin": "958a05ff3b816882c69b10f18677a97e9ff67cbeeb996aaa057a05d9ab8c402a",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/prefill-64.xclbin": "0e4029e669b099cba441e65007de1f8966e5a1350a7959475c66185ed8dbe18a",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/prefill-64.bin": "480a5b8ea5779d4335192fbe3d99ecc59d6c53ae5d565ec305aa4a74d5a470ba",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/decode-256-body.xclbin": "296e05a1742940b53f3c8707a4a9b83b0b154d462deb527714e6178c2c9f6b02",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/decode-256-body.bin": "fae47b7ef24f6b968ef7e3799e3d0d88f821588e9c15213a22f614e419758ca2",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/decode-256-head.xclbin": "b61dfa48d3ae905852491ea03096a0803855941d296c04080ff32cc195b40088",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/decode-256-head.bin": "0c4b9df612722485dfeb321f96e59b1bec879cb2d35da89425e95647b39a0973",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/prefill-256.xclbin": "20d8c813ec7ad775d5c804305584e5a2dddb83ac786955a8e631a801297bee29",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/prefill-256.bin": "700e4e490cbf829822305d6b4e9348671462f1fd46365fa0bb84081b472b0114"
+    }
+  },
+  "vl": {
+    "tiles": 20,
+    "decode_tiles": 8,
+    "context": 256,
+    "evidence": "214/215",
+    "reference": {
+      "prompt": "Which is in this image, a bus or a dog? Reply with one word.",
+      "limit": 12,
+      "expected": [
+        22531,
+        523,
+        7
+      ],
+      "image_sha": "ad002ea852699f5bfa99af79096bb94555702c5f275ad5b01bfef4e84f5f0d2b"
+    },
+    "bindings": {
+      "experiments/npu_direct.py": "529999f299911160985379c5e2e4004c771c9b490e6d4e38bf24fade326e4258",
+      "dist/Phoenix-AI-Portable-win-x64/App/runtime/python/python.exe": "7ca1fc9f002fb9f26922e7863c854157f8ed5846eb8180f85aabc9fff464f099",
+      "experiments/lfm25_x8.py": "c11f5fe826388c2c55822433d19716e3a51ddf8bb9552804566ab8066c2e9028",
+      "experiments/lfm25_checkpoint.py": "6de8ef696db990bc8da8e8b97bb7aa5df399af062901beb2339c5143ed0b6f99",
+      "experiments/lfm25_x8_model.py": "9a8ad386b1d92f85413fdeee2509106fb575749c87589aa2bbdf94deaf5e2eab",
+      "experiments/phoenix_paths.py": "14e0f26d1eceed3501cc06cc337b8169cbd3de25a94725eac32333c72a04bd20",
+      "experiments/214_lfm2_vl/model/model.safetensors": "163cab2c6c394a8532c405d63603e7b25f9220a344df950288411d1fba0b0567",
+      "experiments/214_lfm2_vl/model/tokenizer.json": "f3910942aa907c48b0cc20ec426ee38bfa8dcda8feecf035ced981918cb30f14",
+      "experiments/214_lfm2_vl/device.py": "2a4a0c491d07fe5508e8b8e09ed7155b578e9762ddd934ac175db564d1a6259f",
+      "experiments/215_vl_reuse/visual215.py": "e9ab89bdac52904ca65d0d4fa584160f4beb0af91b534f6b30789fc95f0edace",
+      "experiments/215_vl_reuse/product.py": "d8ab4aa61f96708df7a4e82679e1d9020d72240faf7c2501288754c5ef587eb7",
+      "experiments/215_vl_reuse/twenty.bin": "978893823a8425f6e296964b75058f3219f236fe95ce8a1da70a3b7b2e1ce846",
+      "experiments/215_vl_reuse/twenty.xclbin": "32474914b402c4e8b5aad4594574303b68b55947bb3b506e966a10150892c9da",
+      "experiments/214_lfm2_vl/fixtures/bus-rgb.npy": "91216081200097634ae61b2db246de01765c58300caec51f45d2d2ab2a844457",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/decode-256-body.xclbin": "296e05a1742940b53f3c8707a4a9b83b0b154d462deb527714e6178c2c9f6b02",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/decode-256-body.bin": "fae47b7ef24f6b968ef7e3799e3d0d88f821588e9c15213a22f614e419758ca2",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/decode-256-head.xclbin": "b61dfa48d3ae905852491ea03096a0803855941d296c04080ff32cc195b40088",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/decode-256-head.bin": "0c4b9df612722485dfeb321f96e59b1bec879cb2d35da89425e95647b39a0973",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/prefill-256.xclbin": "20d8c813ec7ad775d5c804305584e5a2dddb83ac786955a8e631a801297bee29",
+      "dist/Phoenix-AI-Portable-win-x64/Models/lfm25-350m/npu-programs/prefill-256.bin": "700e4e490cbf829822305d6b4e9348671462f1fd46365fa0bb84081b472b0114"
+    }
+  },
+  "gemma": {
+    "tiles": 20,
+    "context": 256,
+    "evidence": "204/207",
+    "bank": "80eba931c9b3da91c13f9fa5e00bb2029358cf74cb5cce154fc8b9d3320a1a74",
+    "reference": {
+      "prompt": "What is the capital of France? Answer in a short sentence.",
+      "limit": 24,
+      "expected": [
+        818,
+        5279,
+        529,
+        7001,
+        563,
+        9079,
+        236761
+      ]
+    },
+    "bindings": {
+      "experiments/npu_direct.py": "529999f299911160985379c5e2e4004c771c9b490e6d4e38bf24fade326e4258",
+      "dist/Phoenix-AI-Portable-win-x64/App/runtime/python/python.exe": "7ca1fc9f002fb9f26922e7863c854157f8ed5846eb8180f85aabc9fff464f099",
+      "experiments/lfm25_x8.py": "c11f5fe826388c2c55822433d19716e3a51ddf8bb9552804566ab8066c2e9028",
+      "experiments/lfm25_checkpoint.py": "6de8ef696db990bc8da8e8b97bb7aa5df399af062901beb2339c5143ed0b6f99",
+      "experiments/lfm25_x8_model.py": "9a8ad386b1d92f85413fdeee2509106fb575749c87589aa2bbdf94deaf5e2eab",
+      "experiments/phoenix_paths.py": "14e0f26d1eceed3501cc06cc337b8169cbd3de25a94725eac32333c72a04bd20",
+      "experiments/010_lfm25_npu_chat.py": "ab0214683f9251724e71ce00bce056aa235916fbfe16200d5b96599c5e242f84",
+      "experiments/local_context.py": "ec2156401f09a040046c454a489bff6b4c63f5410c59383c5f75817a6f12029d",
+      "dist/Phoenix-AI-Portable-win-x64/Models/gemma4-e2b/model.safetensors": "c2a85f15155b0ab8c20ec52fb795bcf7886b51aa777dc58aaedafa4a2e102b03",
+      "dist/Phoenix-AI-Portable-win-x64/Models/gemma4-e2b/config.json": "1b28f3d2c3100f6c594754b81107428bd7b822a7f48272ca681dae9d2ec38330",
+      "dist/Phoenix-AI-Portable-win-x64/Models/gemma4-e2b/chat_template.jinja": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+      "dist/Phoenix-AI-Portable-win-x64/Models/gemma4-e2b/tokenizer.json": "ab26b2add729e6f645bd869f228f14190a06615538f3be6f7786f33d13d78ad2",
+      "experiments/gemma4_x8_model.py": "d98402a8794f4b1f356a80ed7b65a420aeb55ef3e6e3dd51c73c4e9a0127fd1c",
+      "experiments/gemma4_x8_chat.py": "10cfcfb478f0358ab8c55a3aba1df4aa52e1aebb2dda0830bc025530a55b81df",
+      "experiments/gemma4_npu_chat.py": "139f626a71860aad1de65be01196d93186248b5b50cb2bd37efa83e2ccdd9798",
+      "experiments/204_gemma_int8/layout.py": "1629d8439cc086e86747c90c2b72c19505872786487ea729689e2abf33c27143",
+      "experiments/204_gemma_int8/revisit/fused/twenty.bin": "a0e0bde237308c10958601de911a38c8acece9950a9774002c67ef29618a40da",
+      "experiments/204_gemma_int8/revisit/fused/twenty.xclbin": "8d3726a3a21940a06788bfb8a9c9b5784cc35c6ec1599b01366d913dbfbde27c",
+      "experiments/204_gemma_int8/revisit/select/twenty.bin": "964b5298cd914bf66412f279faf1211a69ea8d2c2702cc84ca2b12226bb5be98",
+      "experiments/204_gemma_int8/revisit/cache/80eba931c9b3da91c13f9fa5e00bb2029358cf74cb5cce154fc8b9d3320a1a74/manifest.json": "763e6a408f091101edbaa1a67d14d6521672d3b3c850baebd6344ed8cc14c4ee"
+    }
+  },
+  "denoise": {
+    "tiles": 20,
+    "evidence": "207",
+    "reference": {
+      "expected": "7d91c28e1e36a8799eaa34812261059de910b45c35ed0e73f5d80c52cf7e21c1"
+    },
+    "bindings": {
+      "experiments/npu_direct.py": "529999f299911160985379c5e2e4004c771c9b490e6d4e38bf24fade326e4258",
+      "dist/Phoenix-AI-Portable-win-x64/App/runtime/python/python.exe": "7ca1fc9f002fb9f26922e7863c854157f8ed5846eb8180f85aabc9fff464f099",
+      "experiments/207_phoenix_core/twenty.bin": "e9514e186a5102b08427cb4502eebbd47f874f5902d8ce3ef4bc9bed35870a90",
+      "experiments/207_phoenix_core/twenty.xclbin": "e9893905dcc3e49f0cc886044ae5df7ced7c2e83659663f3cf2796f1a482826a",
+      "experiments/207_phoenix_core/examples/full.npy": "094492bd6c0a0f52e4627fed40016fb34721bde464d40944fb29787771c23d6b"
+    }
+  },
+  "lfm_history": {
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/decode-256-head.bin": "d477f19ae09a5938420ab4e068d67567bac3c56dfedcf0e8d02d11da5703b788",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/decode-256-head.xclbin": "6987571c352bde655b247482b69add1fa5384249121b2c865f44e6f3f594c632",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/decode-1024-head.bin": "1921cb8691fc15379f252b2d7eacb3b2ae748416adf97fd3a73a5a57d3f98406",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/decode-1024-head.xclbin": "f46660aa5306004ecde4f7ac8e21e2a4603f027a0e8df56863c529db8219eb54",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/decode-4096-head.bin": "acfb10ac7a212d8a288dadb96b56abd3e897b1169ba866469bf5a93e25fddbbb",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/decode-4096-head.xclbin": "0ba0b2c7abe53bdbfa84780e154abf5e77948a82f0868f54e1bcb44dfd157490",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/decode-256-body.bin": "6364a21fbb0641997733e9e67a92421ef626f39ffd1bdbc4a2079ec124612a2e",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/decode-256-body.xclbin": "e5bbb53508f4defc8ff91c1cf8cb06a8f94f9e57753529d73ebd30b06605fa8d",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/decode-1024-body.bin": "6ff4e9d7a025a847db8c92a71a8eee9c858f390c0ded258090b87f657d570d9f",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/decode-1024-body.xclbin": "76698b2b7c483f877e83e59042801f03c4199ede71fb64994b238da9fca0f01d",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/decode-4096-body.bin": "f7096dd27ad25c92de46d73151af3d0cb5acee8b17a3008a2642ac9ba97979be",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/decode-4096-body.xclbin": "8bfbac33da84867c599aab27f29a35251b4d1a6e1fd91328900acdcdac7cc60f",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/prefill-256.bin": "21f41368a777ee611e1556c35175d5811518a0cdbeace6a81e9e3ed590f115df",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/prefill-256.xclbin": "594cae5b9ad9326901c65a1f635e1c082fdd58be495aaca2d44fd09417e6f4a2",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/prefill-1024.bin": "e7c0cc7aa693217423525fdf21d6139d3a800fc3a96547c120611e614a06cdce",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/prefill-1024.xclbin": "22672251519fe67aa1e3830a19cfa99e4a88fd5f281b7b3b3dbc80cb93995382",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/prefill-4096.bin": "7f7c04155070647e355981e3956493c25d22c7c98f29803770c7ec1021cbfb6c",
+    "dist/Phoenix-AI-Portable-win-x64/App/cache/phoenix-portable-programs/prefill-4096.xclbin": "237de994672e03aea34adb5557a94119ec6094df3e4a43ef8893f7c37cde505d"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "initial": "performance",
+  "restored": "performance",
+  "idle": true,
+  "results": {
+    "230m": {
+      "folder": "1797674977364511400",
+      "calls": 1,
+      "pid": 28800,
+      "tiles": 8
+    },
+    "350m": {
+      "folder": "1797674981471211500",
+      "calls": 1,
+      "pid": 18296,
+      "tiles": 8
+    },
+    "lfm3": {
+      "folder": "1797674987830215400",
+      "calls": 2,
+      "pid": 5840,
+      "tiles": 20
+    },
+    "gemma4": {
+      "folder": "1797675008805755900",
+      "calls": 1,
+      "pid": 11744,
+      "tiles": 20
+    },
+    "llama": {
+      "folder": "1797675021520573900",
+      "calls": 2,
+      "pid": 9136,
+      "tiles": 20
+    },
+    "opencode": {
+      "folder": "1797675041580630300",
+      "calls": 2,
+      "pid": 17808,
+      "tiles": 20
+    }
+  }
+}

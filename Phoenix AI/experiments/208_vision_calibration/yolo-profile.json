@@ -1,0 +1,120 @@
+{
+  "model": "yolo",
+  "key": "e8380f97c3f6ca4430d7557c77ba48283af00aaa4e1b823c1ea95fdec34ca2a0",
+  "checks": [
+    {
+      "case": "bus",
+      "expected": [
+        {
+          "label": 0,
+          "confidence": 0.9255,
+          "xywh": [
+            167.0,
+            387.5,
+            116.0,
+            299.0
+          ],
+          "hit": true
+        },
+        {
+          "label": 5,
+          "confidence": 0.9137,
+          "xywh": [
+            320.25,
+            287.75,
+            471.5,
+            302.5
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "case": "dog",
+      "expected": [
+        {
+          "label": 16,
+          "confidence": 0.9137,
+          "xywh": [
+            335.0,
+            313.0,
+            534.0,
+            455.0
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "case": "zidane",
+      "expected": [
+        {
+          "label": 0,
+          "confidence": 0.9137,
+          "xywh": [
+            309.75,
+            368.0,
+            501.5,
+            255.0
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "case": "tabby",
+      "expected": [
+        {
+          "label": 15,
+          "confidence": 0.7569,
+          "xywh": [
+            320.5,
+            242.75,
+            426.0,
+            484.5
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "case": "African_elephant",
+      "expected": [
+        {
+          "label": 20,
+          "confidence": 0.7569,
+          "xywh": [
+            383.6875,
+            347.5625,
+            45.375,
+            59.625
+          ],
+          "hit": true
+        }
+      ]
+    }
+  ],
+  "tiles": 20,
+  "median_saving": -0.22135550912500235,
+  "mad": 0.00643293347737206,
+  "20": {
+    "mean_ms": 11696.318199999587,
+    "median_ms": 11697.979499998837,
+    "fps": 0.08549698998442393,
+    "peak_mib": 250.95703125,
+    "load_s": 0.09565289999954985,
+    "calls": 1642
+  },
+  "16": {
+    "mean_ms": 14323.570479999762,
+    "median_ms": 14306.927900001028,
+    "fps": 0.06981499489923386,
+    "peak_mib": 249.0859375,
+    "load_s": 0.09816739999951096,
+    "calls": 2053
+  },
+  "accuracy": [
+    6,
+    6
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "baseline": {
+    "first": 26.82479880000028,
+    "warm_median": 14.189422400002513,
+    "warm_total": 28.378844800005027,
+    "peak_worker": 250.3125,
+    "retained_worker": 0,
+    "host_end": 36.95703125,
+    "inference_ms": 11634.68544999705,
+    "matched": 3
+  },
+  "resident": {
+    "first": 25.582332799996948,
+    "warm_median": 11.987381250000908,
+    "warm_total": 23.974762500001816,
+    "peak_worker": 250.703125,
+    "retained_worker": 134.53125,
+    "host_end": 36.921875,
+    "inference_ms": 11665.446050003084,
+    "matched": 3
+  },
+  "warm_savings_pct": 15.518892086835157
+}

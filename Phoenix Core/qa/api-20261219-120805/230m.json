@@ -1,0 +1,64 @@
+{
+  "openai": {
+    "device": "Phoenix NPU1",
+    "flow": {
+      "workload": "text",
+      "scenario": "independent",
+      "stages": [
+        {
+          "program": "lfm",
+          "tiles": 8,
+          "strategy": "batched-history",
+          "prefix": "fresh",
+          "history": "standard",
+          "prefill": "batched"
+        }
+      ]
+    },
+    "breath": {
+      "worker": "lfm",
+      "task": "direct",
+      "mode": "guided",
+      "workers": 1,
+      "profile": "lfm/459401112-1793995588666088300/text-v1/direct",
+      "state": "complete",
+      "duplicates": 0,
+      "evaluation": false,
+      "omitted": 0,
+      "retries": 0,
+      "capacity": 4096,
+      "input": 23,
+      "reserved_reply": 8,
+      "tools": 0,
+      "step": 0,
+      "margin": 128,
+      "available": 3937,
+      "shortfall": 0,
+      "level": "green",
+      "action": "finished",
+      "estimated": false,
+      "uncached": 23,
+      "cached": 0,
+      "generated": 7,
+      "elapsed_ms": 2413.12,
+      "peak_worker_mib": 710.4609375
+    },
+    "decode_tokens_per_s": 70.4,
+    "time_to_first_token_s": 0.118,
+    "cache_read_tokens": 0,
+    "generated_ids": [
+      532,
+      2011,
+      730,
+      530,
+      1051,
+      730,
+      1374
+    ]
+  },
+  "sse": true,
+  "folder": "1797674937129493500",
+  "calls": 4,
+  "pid": 31784,
+  "tiles": 8
+}

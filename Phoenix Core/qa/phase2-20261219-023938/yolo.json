@@ -1,0 +1,60 @@
+[
+  {
+    "pid": 16956,
+    "cache": "miss",
+    "load_s": 0.5746051000023726,
+    "wall_s": 25.259208800001943,
+    "peak_worker_mib": 250.3125,
+    "columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 20,
+    "ms": 11754.631800002244,
+    "calls": 1642,
+    "flow": {
+      "workload": "vision",
+      "scenario": "detection",
+      "stages": [
+        {
+          "program": "yolo",
+          "tiles": 20,
+          "strategy": "full-return"
+        }
+      ]
+    },
+    "matched": "digest"
+  },
+  {
+    "pid": 16956,
+    "cache": "resident",
+    "load_s": 0,
+    "wall_s": 12.03965959999914,
+    "peak_worker_mib": 250.6640625,
+    "columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 20,
+    "ms": 11786.483599993517,
+    "calls": 1642,
+    "flow": {
+      "workload": "vision",
+      "scenario": "detection",
+      "stages": [
+        {
+          "program": "yolo",
+          "tiles": 20,
+          "strategy": "full-return"
+        }
+      ]
+    },
+    "matched": "digest"
+  }
+]

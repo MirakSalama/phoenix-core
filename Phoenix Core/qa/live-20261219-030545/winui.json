@@ -1,0 +1,28 @@
+[
+  {
+    "workload": "text",
+    "scenario": "independent",
+    "stages": [
+      {
+        "program": "lfm3",
+        "tiles": 20,
+        "strategy": "shared-int8",
+        "prefix": "fresh",
+        "prefill": "four-token"
+      }
+    ]
+  },
+  {
+    "workload": "text",
+    "scenario": "conversation",
+    "stages": [
+      {
+        "program": "lfm3",
+        "tiles": 20,
+        "strategy": "shared-int8",
+        "prefix": "live",
+        "prefill": "four-token"
+      }
+    ]
+  }
+]

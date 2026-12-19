@@ -1,0 +1,41 @@
+{
+  "bindings": {
+    "dist/Phoenix-AI-Portable-win-x64/Models/lfm3-1.7b/config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+    "dist/Phoenix-AI-Portable-win-x64/Models/lfm3-1.7b/tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+    "dist/Phoenix-AI-Portable-win-x64/Models/lfm3-1.7b/model.safetensors": "668f546f9894c47a9223fb34e7f65b25a1631f2d1d6dca1103ca5d931e9d3298",
+    "dist/Phoenix-AI-Portable-win-x64/App/experiments/lfm3_x8_chat.py": "efc54cef33b71517f43fe4ccf29eea8c33b2b977b49b112a9bc75ce9d435deb3",
+    "dist/Phoenix-AI-Portable-win-x64/App/experiments/lfm3_x8_model.py": "98e1b7250c97dab50ae0bdbbc7aea85e94b298d1466e71dada45a6a57b1dbd1f",
+    "dist/Phoenix-AI-Portable-win-x64/App/experiments/lfm3_prompt.py": "39556efee67714f117775eb5a50b7ae3b81d953b66dfe129d7e86d7de8e392e2",
+    "dist/Phoenix-AI-Portable-win-x64/App/experiments/010_lfm25_npu_chat.py": "ab0214683f9251724e71ce00bce056aa235916fbfe16200d5b96599c5e242f84",
+    "dist/Phoenix-AI-Portable-win-x64/App/experiments/npu_direct.py": "529999f299911160985379c5e2e4004c771c9b490e6d4e38bf24fade326e4258",
+    "dist/Phoenix-AI-Portable-win-x64/App/experiments/local_context.py": "ec2156401f09a040046c454a489bff6b4c63f5410c59383c5f75817a6f12029d",
+    "dist/Phoenix-AI-Portable-win-x64/App/experiments/lfm25_checkpoint.py": "6de8ef696db990bc8da8e8b97bb7aa5df399af062901beb2339c5143ed0b6f99",
+    "dist/Phoenix-AI-Portable-win-x64/App/experiments/lfm25_x8.py": "afc78c3bc6d6c93f746879bcd0c48a6b69f55da7f3a0df31d19f54f5b609f6c1",
+    "dist/Phoenix-AI-Portable-win-x64/App/experiments/phoenix_paths.py": "14e0f26d1eceed3501cc06cc337b8169cbd3de25a94725eac32333c72a04bd20",
+    "dist/Phoenix-AI-Portable-win-x64/App/experiments/lfm3_int8/packed.py": "61b4704b613f1692b827e44d3737c003148861cca33d39d00d16db45c6c5edf9",
+    "dist/Phoenix-AI-Portable-win-x64/App/experiments/lfm3_int8/cache.py": "eccdc40a4ca655834878591d6488cb61199a21f7177666ca76b50342256bf4f2",
+    "dist/Phoenix-AI-Portable-win-x64/App/experiments/lfm3_int8/layout.py": "6a79d52e4567f7eb9424304ea0bd8f744d2db9051448f436ce8515c762bdd1fc",
+    "dist/Phoenix-AI-Portable-win-x64/App/experiments/lfm3_int8/full.bin": "701e20136549ac49c8ed767d0408c49d74bf42a9ac8be4cedfaee0413f78b547",
+    "dist/Phoenix-AI-Portable-win-x64/App/experiments/lfm3_int8/body.bin": "5bac5227ad734cad2e13d64e2c7bf72166b16d20057390685ec7e336594a67bb",
+    "dist/Phoenix-AI-Portable-win-x64/App/experiments/lfm3_int8/full.xclbin": "6878ea7058ffd31eb1c812839b778ad259292b86368223a321f279d68a7d06d1",
+    "experiments/177_shared/full.xclbin": "e54513da34ec9624ac9d04dcd8ee4eff1db0b8377bc39cca4a848219b50ee4b0",
+    "experiments/177_shared/full.bin": "e7e00039648a523f5d42d1289a6a2460ccd442258d883287e06cf59d920e5f1a",
+    "experiments/177_shared/body.bin": "c40530f98df89bbc2bfb5f0ae1b39bc5692b41a13c8b0c880707228ab93122cc",
+    "experiments/177_shared/io_map.py": "83d64ba0790f4d0caf45f2464d09d03395f018c75c2274a02ef212d148904375",
+    "experiments/187_prompt/prompt4.bin": "7855f5c955b854387ac31562428c9333e445892148413ac4120b71a9897ab34e",
+    "dist/Phoenix-AI-Portable-win-x64/App/runtime/python/python.exe": "7ca1fc9f002fb9f26922e7863c854157f8ed5846eb8180f85aabc9fff464f099"
+  },
+  "reference": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "You manage installation planning for a new bakery in Alexandria. Use the newest confirmed update. The account is Harbor Bakery. The owner is Rania and the technician is Karim. The initial installation was booked for Monday in the morning, with access through the north entrance. The owner later reported that the north entrance will be closed during paving. The loading dock is available but cannot be used by visitors. The building manager approved the east entrance for all installers. The team must bring a printed work order and a badge. There is no fee for the first visit. The current confirmed appointment is Wednesday at 10 AM. The older Monday booking was cancelled. Dispatch will contact Rania by phone after the technician leaves the workshop. The equipment includes a printer and a router.\nWhich entrance should the installer use? Answer with just the entrance."
+      }
+    ],
+    "limit": 2,
+    "expected": [
+      43810,
+      18524
+    ]
+  }
+}

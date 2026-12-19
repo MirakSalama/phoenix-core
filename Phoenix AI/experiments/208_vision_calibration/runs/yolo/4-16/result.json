@@ -1,0 +1,14 @@
+{
+  "model": "yolo",
+  "tiles": 16,
+  "load_s": 0.09478539999872737,
+  "peak_mib": 248.29296875,
+  "rows": [
+    {
+      "case": "African_elephant",
+      "ms": 14397.036999998818,
+      "sha": "381c8aa393f4b9ae961f5d3eb8a874b5004e062b9680380a42f682459ca6ca6e",
+      "calls": 2053
+    }
+  ]
+}

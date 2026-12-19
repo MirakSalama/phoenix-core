@@ -1,0 +1,66 @@
+[
+  {
+    "pid": 36844,
+    "cache": "miss",
+    "load_s": 5.354731400002493,
+    "wall_s": 18.039446900002076,
+    "peak_worker_mib": 2812.95703125,
+    "columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 20,
+    "first_ms": 1517.0,
+    "ms": 2082.44410000043,
+    "weight_cache": "hit",
+    "decode_tps": 12.4,
+    "input_tokens": 22,
+    "flow": {
+      "workload": "text",
+      "scenario": "short",
+      "stages": [
+        {
+          "program": "gemma",
+          "tiles": 20,
+          "strategy": "joined-int8"
+        }
+      ]
+    },
+    "matched": 7
+  },
+  {
+    "pid": 36844,
+    "cache": "resident",
+    "load_s": 0,
+    "wall_s": 5.761269800001173,
+    "peak_worker_mib": 2813.66015625,
+    "columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 20,
+    "first_ms": 2347.0,
+    "ms": 5545.052000001306,
+    "weight_cache": "hit",
+    "decode_tps": 12.2,
+    "input_tokens": 34,
+    "flow": {
+      "workload": "text",
+      "scenario": "mixed",
+      "stages": [
+        {
+          "program": "gemma",
+          "tiles": 20,
+          "strategy": "joined-int8"
+        }
+      ]
+    },
+    "matched": 40
+  }
+]

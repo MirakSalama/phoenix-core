@@ -1,0 +1,172 @@
+[
+  {
+    "pid": 6544,
+    "cache": "miss",
+    "load_s": 0.6776774999962072,
+    "wall_s": 2.6454343000004883,
+    "peak_worker_mib": 710.12890625,
+    "columns": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 8,
+    "first_ms": 116.0,
+    "ms": 208.07559999957448,
+    "cache_read_tokens": 0,
+    "decode_tps": 76.1,
+    "adaptive_steps": 0,
+    "input_tokens": 23,
+    "flow": {
+      "workload": "text",
+      "scenario": "independent",
+      "stages": [
+        {
+          "program": "lfm",
+          "tiles": 8,
+          "strategy": "batched-history",
+          "prefix": "fresh",
+          "history": "standard"
+        }
+      ]
+    },
+    "matched": 8
+  },
+  {
+    "pid": 6544,
+    "cache": "resident",
+    "load_s": 0,
+    "wall_s": 0.35433650000049965,
+    "peak_worker_mib": 710.12890625,
+    "columns": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 8,
+    "first_ms": 116.0,
+    "ms": 129.04169999819715,
+    "cache_read_tokens": 0,
+    "decode_tps": 75.3,
+    "adaptive_steps": 0,
+    "input_tokens": 23,
+    "flow": {
+      "workload": "text",
+      "scenario": "independent",
+      "stages": [
+        {
+          "program": "lfm",
+          "tiles": 8,
+          "strategy": "batched-history",
+          "prefix": "fresh",
+          "history": "standard"
+        }
+      ]
+    },
+    "matched": 2
+  },
+  {
+    "pid": 6544,
+    "cache": "resident",
+    "load_s": 0,
+    "wall_s": 0.42955500000243774,
+    "peak_worker_mib": 710.12890625,
+    "columns": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 8,
+    "first_ms": 125.0,
+    "ms": 218.81130000110716,
+    "cache_read_tokens": 0,
+    "decode_tps": 74.9,
+    "adaptive_steps": 0,
+    "input_tokens": 24,
+    "flow": {
+      "workload": "text",
+      "scenario": "independent",
+      "stages": [
+        {
+          "program": "lfm",
+          "tiles": 8,
+          "strategy": "batched-history",
+          "prefix": "fresh",
+          "history": "standard"
+        }
+      ]
+    },
+    "matched": 8
+  },
+  {
+    "pid": 6544,
+    "cache": "resident",
+    "load_s": 0,
+    "wall_s": 7.1780060999954,
+    "peak_worker_mib": 710.12890625,
+    "columns": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 8,
+    "first_ms": 6817.0,
+    "ms": 6962.132600005134,
+    "cache_read_tokens": 0,
+    "decode_tps": 55.3,
+    "adaptive_steps": 9,
+    "input_tokens": 1149,
+    "flow": {
+      "workload": "text",
+      "scenario": "independent",
+      "stages": [
+        {
+          "program": "lfm",
+          "tiles": 8,
+          "strategy": "batched-history",
+          "prefix": "fresh",
+          "history": "adaptive"
+        }
+      ]
+    },
+    "matched": 9
+  },
+  {
+    "pid": 6544,
+    "cache": "resident",
+    "load_s": 0,
+    "wall_s": 0.46532699999806937,
+    "peak_worker_mib": 710.12890625,
+    "columns": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 8,
+    "first_ms": 125.0,
+    "ms": 256.512499996461,
+    "cache_read_tokens": 0,
+    "decode_tps": 76.3,
+    "adaptive_steps": 0,
+    "input_tokens": 24,
+    "flow": {
+      "workload": "text",
+      "scenario": "independent",
+      "stages": [
+        {
+          "program": "lfm",
+          "tiles": 8,
+          "strategy": "batched-history",
+          "prefix": "fresh",
+          "history": "standard"
+        }
+      ]
+    },
+    "matched": 11
+  }
+]

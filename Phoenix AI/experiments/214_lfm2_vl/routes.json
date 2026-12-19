@@ -1,0 +1,57 @@
+[
+  {
+    "column": 0,
+    "port": 1,
+    "channel": 0,
+    "rows": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "column": 1,
+    "port": 1,
+    "channel": 1,
+    "rows": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "column": 2,
+    "port": 2,
+    "channel": 0,
+    "rows": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "column": 3,
+    "port": 3,
+    "channel": 0,
+    "rows": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "column": 4,
+    "port": 4,
+    "channel": 0,
+    "rows": [
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+]

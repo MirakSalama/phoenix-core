@@ -1,0 +1,9 @@
+# 162 - Native signed-byte LFM3 layer 0
+
+Run build.ps1 with the same Phoenix IRON setup as 159. Run suite.py with portable Python -B -u on AC with idle Phoenix NPU, local LFM3 model, 159 decoder and its saved token data, and the 161 test harness. No deployment. Keep outputs local.
+
+Eight tiles. Host prepares signed-byte weights with per-row BF16 scales once before timing. On-device power-of-two input quantization at each projection, signed INT8 matrix products and 32-bit accumulation (see project in kernel.asm), rescale to BF16. Convolution, normalization, residuals and gating keep the higher precision path. Weights never expanded before multiplication. One layer only, specialized for convolution. Host handles scheduling, loading, timing and comparison, no host model math.
+
+data-20261216-164636. Performance checked around each pass, Default restored and idle. Same timing boundaries as 161, order 159/162/162/159, six saved conversations with six context inputs then 24 replayed generated tokens apiece. Timed submission to completion including activation conversion. Excludes packing, embedding upload and readback. 288 timings per version. Median 4.1584 vs 2.12605 ms, 1.956x, p95 4.2798 vs 2.2067 ms. Baseline was slower than prior 3.54 ms, so use paired results only. Both candidate passes under 2.3 ms at median. No causal attribution to one component.
+
+Layer weight buffers including scales, padding and nonmatrix parameters 128098304 vs 64200704 bytes. This is footprint, not process RAM saved. Test retains both representations. Final output across 144 non-warmup samples: mean cosine 0.996047, minimum 0.982557, relative L2 error 8.02%, 3.21% of elements identical. Both paths repeat exactly within version across all 180 step hashes. No claims on other layers, attention, full answers or token rate. Speed target passed, quality needs model-level validation.

@@ -1,0 +1,11 @@
+[
+  [
+    "en",
+    {
+      "langKey": "en",
+      "description": "Local LFM3 QAD Q4_0 with Phoenix portable. Greedy text only, 1024 tokens, one slot. Larger contexts and other models use Phoenix Auto.",
+      "displayName": "Phoenix LFM3 INT8 (NPU, 1024)",
+      "releaseNotes": []
+    }
+  ]
+]

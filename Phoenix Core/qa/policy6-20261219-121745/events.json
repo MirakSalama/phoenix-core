@@ -1,0 +1,203 @@
+[
+  {
+    "kind": "test",
+    "phase": "baseline",
+    "argv": [
+      "python",
+      "-m",
+      "unittest",
+      "test_calc"
+    ],
+    "exit_code": 1,
+    "output": "test_sum failed before the patch.",
+    "timed_out": false
+  },
+  {
+    "kind": "team",
+    "admitted": 2,
+    "requested": 2,
+    "detail": "One resident NPU model, sequential roles"
+  },
+  {
+    "kind": "model",
+    "role": "root_cause",
+    "model": "lfm3-1.7b-npu",
+    "device": "Phoenix NPU1",
+    "phase": "consult",
+    "status": "started"
+  },
+  {
+    "kind": "model",
+    "role": "root_cause",
+    "model": "lfm3",
+    "device": "Phoenix NPU1",
+    "phase": "consult",
+    "status": "completed",
+    "breath": {
+      "worker": "lfm3",
+      "role": "root_cause",
+      "task": "direct",
+      "mode": "guided",
+      "workers": 1,
+      "profile": "lfm3/3457635856-1794171370194182900/text-v1/direct/root_cause",
+      "state": "complete",
+      "duplicates": 0,
+      "evaluation": false,
+      "omitted": 0,
+      "retries": 0,
+      "capacity": 1024,
+      "input": 206,
+      "reserved_reply": 192,
+      "tools": 0,
+      "step": 0,
+      "margin": 32,
+      "available": 594,
+      "shortfall": 0,
+      "level": "green",
+      "action": "finished",
+      "estimated": false,
+      "uncached": 206,
+      "cached": 0,
+      "generated": 66,
+      "elapsed_ms": 8386.18,
+      "peak_worker_mib": 2016.32421875
+    },
+    "prompt_tokens": 206,
+    "generated_tokens": 66,
+    "capacity": 1024
+  },
+  {
+    "kind": "status",
+    "message": "Read-only helpers supplied 1 findings for the writer.",
+    "findings": [
+      {
+        "role": "root_cause",
+        "text": "**FAIL: test_sum (test_calc.Check.test_sum)**  \n`AssertionError: 2 != 6` \u2013 `add` returns `a - b` instead of `a + b`.  \n\n**Fix in `calc.py`:** Change `return a - b` to `return a + b`.",
+        "id": "fdb03f360d57",
+        "evidence": "test_output"
+      }
+    ]
+  },
+  {
+    "kind": "model",
+    "role": "writer",
+    "model": "lfm3-1.7b-npu",
+    "device": "Phoenix NPU1",
+    "phase": "edit",
+    "status": "started"
+  },
+  {
+    "kind": "model",
+    "role": "writer",
+    "model": "lfm3",
+    "device": "Phoenix NPU1",
+    "phase": "edit",
+    "status": "completed",
+    "breath": {
+      "worker": "lfm3",
+      "role": "writer",
+      "task": "direct",
+      "mode": "guided",
+      "workers": 1,
+      "profile": "lfm3/3457635856-1794171370194182900/text-v1/direct/writer",
+      "state": "complete",
+      "duplicates": 0,
+      "evaluation": false,
+      "omitted": 0,
+      "retries": 0,
+      "capacity": 1024,
+      "input": 361,
+      "reserved_reply": 256,
+      "tools": 0,
+      "step": 0,
+      "margin": 32,
+      "available": 375,
+      "shortfall": 0,
+      "level": "green",
+      "action": "finished",
+      "estimated": false,
+      "uncached": 361,
+      "cached": 0,
+      "generated": 77,
+      "elapsed_ms": 12744.77,
+      "peak_worker_mib": 2016.32421875
+    },
+    "prompt_tokens": 361,
+    "generated_tokens": 77,
+    "capacity": 1024
+  },
+  {
+    "kind": "status",
+    "message": "Writer addressed the findings. Verification is still required.",
+    "dispositions": {
+      "fdb03f360d57": "fixed: changed subtraction to addition so add(4, 2) returns 6 instead of 2"
+    }
+  },
+  {
+    "kind": "model",
+    "role": "root_cause",
+    "model": "lfm3-1.7b-npu",
+    "device": "Phoenix NPU1",
+    "phase": "review",
+    "status": "started"
+  },
+  {
+    "kind": "model",
+    "role": "root_cause",
+    "model": "lfm3",
+    "device": "Phoenix NPU1",
+    "phase": "review",
+    "status": "completed",
+    "breath": {
+      "worker": "lfm3",
+      "role": "root_cause",
+      "task": "direct",
+      "mode": "guided",
+      "workers": 1,
+      "profile": "lfm3/3457635856-1794171370194182900/text-v1/direct/root_cause",
+      "state": "complete",
+      "duplicates": 0,
+      "evaluation": false,
+      "omitted": 0,
+      "retries": 0,
+      "capacity": 1024,
+      "input": 221,
+      "reserved_reply": 192,
+      "tools": 0,
+      "step": 0,
+      "margin": 32,
+      "available": 579,
+      "shortfall": 0,
+      "level": "green",
+      "action": "finished",
+      "estimated": false,
+      "uncached": 221,
+      "cached": 0,
+      "generated": 2,
+      "elapsed_ms": 4985.02,
+      "peak_worker_mib": 2016.32421875
+    },
+    "prompt_tokens": 221,
+    "generated_tokens": 2,
+    "capacity": 1024
+  },
+  {
+    "kind": "diff",
+    "diff": "--- a/calc.py\n+++ b/calc.py\n@@ -1,2 +1,2 @@\n def add(a, b):\r\n-    return a - b\r\n+    return a + b\r\n",
+    "path": "calc.py",
+    "attempt": 1
+  },
+  {
+    "kind": "test",
+    "phase": "verify",
+    "argv": [
+      "python",
+      "-m",
+      "unittest",
+      "test_calc"
+    ],
+    "exit_code": 0,
+    "output": "Test fixture passed.",
+    "timed_out": false
+  }
+]

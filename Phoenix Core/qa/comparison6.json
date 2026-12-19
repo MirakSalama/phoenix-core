@@ -1,0 +1,60 @@
+{
+  "before": {
+    "seconds": 13.869,
+    "median_s": 1.948,
+    "slowest_s": 3.755,
+    "first_s": 1.591,
+    "max_worker_mib": 2016.6,
+    "uncached": 548,
+    "generated": 20,
+    "exact": 5,
+    "tasks": 6,
+    "unchanged": 6
+  },
+  "guided": {
+    "seconds": 10.149,
+    "median_s": 1.713,
+    "slowest_s": 2.246,
+    "first_s": 1.363,
+    "max_worker_mib": 2016.6,
+    "uncached": 372,
+    "generated": 17,
+    "exact": 5,
+    "tasks": 6,
+    "unchanged": 6
+  },
+  "assisted": {
+    "seconds": 10.078,
+    "median_s": 1.693,
+    "slowest_s": 2.243,
+    "first_s": 1.362,
+    "max_worker_mib": 2016.9,
+    "uncached": 372,
+    "generated": 17,
+    "exact": 5,
+    "tasks": 6,
+    "unchanged": 6,
+    "recommendations": {
+      "lfm3/3457635856-1794171370194182900/text-v1/direct": "guided",
+      "lfm3/3457635856-1794171370194182900/text-v1/retrieval": "guided",
+      "lfm3/3457635856-1794171370194182900/text-v1/conversation": "guided"
+    }
+  },
+  "independent": {
+    "seconds": 10.19,
+    "median_s": 1.717,
+    "slowest_s": 2.259,
+    "first_s": 1.364,
+    "max_worker_mib": 2016.8,
+    "uncached": 372,
+    "generated": 17,
+    "exact": 5,
+    "tasks": 6,
+    "unchanged": 6,
+    "recommendations": {
+      "lfm3/3457635856-1794171370194182900/text-v1/direct": "guided",
+      "lfm3/3457635856-1794171370194182900/text-v1/retrieval": "guided",
+      "lfm3/3457635856-1794171370194182900/text-v1/conversation": "guided"
+    }
+  }
+}

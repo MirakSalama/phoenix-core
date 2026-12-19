@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "success": true,
+  "message": "The approved repair passed the same test command (exit 0).",
+  "exit_code": 0,
+  "attempts": 1,
+  "changed_files": [
+    "calc.py"
+  ],
+  "held_out": 81
+}

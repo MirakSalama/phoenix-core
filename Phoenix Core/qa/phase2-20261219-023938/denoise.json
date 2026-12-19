@@ -1,0 +1,60 @@
+[
+  {
+    "pid": 30616,
+    "cache": "miss",
+    "load_s": 0.03490349999628961,
+    "wall_s": 1.210447400000703,
+    "peak_worker_mib": 101.21484375,
+    "columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 20,
+    "ms": 3.170199997839518,
+    "calls": 1,
+    "flow": {
+      "workload": "vision",
+      "scenario": "small",
+      "stages": [
+        {
+          "program": "denoise",
+          "tiles": 20,
+          "strategy": "packed-luma"
+        }
+      ]
+    },
+    "matched": "digest"
+  },
+  {
+    "pid": 30616,
+    "cache": "resident",
+    "load_s": 0,
+    "wall_s": 0.27028349999454804,
+    "peak_worker_mib": 101.3828125,
+    "columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 20,
+    "ms": 12.352300000202376,
+    "calls": 4,
+    "flow": {
+      "workload": "vision",
+      "scenario": "full",
+      "stages": [
+        {
+          "program": "denoise",
+          "tiles": 20,
+          "strategy": "packed-luma"
+        }
+      ]
+    },
+    "matched": "digest"
+  }
+]

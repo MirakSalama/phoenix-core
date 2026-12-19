@@ -1,0 +1,12 @@
+# Resident sessions • 20261218-155323
+
+Run from Phoenix Core using system Python with psutil and the dependencies in the parent README. Leave the NPU idle. Run python -B check.py offline, then python -B benchmarks/compare.py for both models. Append lfm or yolo to repeat one model. No downloads or installation. Keep baseline and the original Phoenix AI dependencies in place.
+
+Baseline contains the previous four runtime files with only dependency paths relocated. Both builds used the same Python controller, Performance mode held across the comparison, XRT verification and the archived tile decisions. Baseline launched a worker for each call. Resident used one process per model. Mode switching outside the comparison and final session teardown are excluded. Wall time includes host preparation, worker startup where applicable and returning the result. The first request per arm also verifies a reference from an empty profile cache. Later requests are independent. All model arithmetic ran on the NPU. No CPU or GPU inference fallback.
+
+- LFM 2.5 230M, 8 compute tiles. Five requests alternating arithmetic and capital city, starting with arithmetic. First response 4.390 to 4.105 seconds. Four subsequent requests totaled 15.078 to 3.005 seconds, saving 80.07%. Median 3.740 to 0.754 seconds. Median timed inference 433.5 to 429.2 ms. Short-answer median decoding 64.11 to 62.82 tokens/s. Peak worker working set 714.73 to 714.54 MiB. Last resident working set 675.61 MiB.
+- YOLOv8, 20 compute tiles. Bus, dog, bus. First response 26.825 to 25.582 seconds. Two subsequent requests totaled 28.379 to 23.975 seconds, saving 15.52%. Median 14.189 to 11.987 seconds. Median timed inference 11.635 to 11.665 seconds. Peak worker working set 250.31 to 250.70 MiB. Last resident working set 134.53 MiB.
+
+All eight requests per arm matched the archived token IDs or complete output tensor digests and each other. Repeat load times were zero with the same PID. Each worker exited at close and the initial Default mode was restored. All five offline checks passed. See compare.log, timestamped JSON, baseline/runs, ../runs and ../resident-offline-final.log.
+
+The retained figure is a worker working-set sample after the final prediction. The baseline worker had exited. Driver allocations, long idle periods, simultaneous model hosting, untested inputs and sustained throughput are outside this comparison. Small fixed-order samples are for validating session overhead. No general accuracy or arithmetic speedup claim.

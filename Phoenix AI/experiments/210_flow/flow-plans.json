@@ -1,0 +1,64 @@
+{
+  "lfm": {
+    "fixed_tiles": 8,
+    "bytes": 135794688,
+    "calls": 16,
+    "single": {
+      "median_ms": 17.428,
+      "p95_ms": 17.96544,
+      "xrt_ms": 9.5774
+    },
+    "double": {
+      "median_ms": 16.6056,
+      "p95_ms": 17.77052,
+      "xrt_ms": 7.5691
+    },
+    "alternate": {
+      "median_ms": 16.0201,
+      "p95_ms": 16.54606,
+      "xrt_ms": 7.3811
+    },
+    "transport": {
+      "median_ms": 15.9918,
+      "p95_ms": 16.48486,
+      "xrt_ms": 7.2194
+    },
+    "local_ms": 0.3855999999999997,
+    "paired_gain": 0.015968668988857182,
+    "mad": 0.013831394681157239,
+    "eligible_for_full_test": false,
+    "action": "retain fixed",
+    "digest": "3a3f40e2ee13100aacc87296fd43b67a58274dfdf8bce7ae25d17f8e73847d67"
+  },
+  "yolo": {
+    "fixed_tiles": 20,
+    "bytes": 8232960,
+    "calls": 1,
+    "single": {
+      "median_ms": 22.3623,
+      "p95_ms": 22.470879999999998,
+      "xrt_ms": 21.8623
+    },
+    "double": {
+      "median_ms": 22.3697,
+      "p95_ms": 22.48624,
+      "xrt_ms": 21.8653
+    },
+    "alternate": {
+      "median_ms": 22.464,
+      "p95_ms": 22.68642,
+      "xrt_ms": 21.9553
+    },
+    "transport": {
+      "median_ms": 2.4398,
+      "p95_ms": 2.4971799999999997,
+      "xrt_ms": 1.9518
+    },
+    "local_ms": 19.983999999999998,
+    "paired_gain": -0.004241380384617188,
+    "mad": 0.003393029756837751,
+    "eligible_for_full_test": false,
+    "action": "retain fixed",
+    "digest": "7374a76193888d7d72a67e4249cdfae7b257f4a0729c16fce99164fabf14f25c"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "revision": "d355d88bf86e5c7054230232120e573ca2238286",
+  "parameters": 450822656,
+  "parts": {
+    "language_model": {
+      "tensors": 148,
+      "parameters": 354483968
+    },
+    "vision_tower": {
+      "tensors": 197,
+      "parameters": 85843200
+    },
+    "multi_modal_projector": {
+      "tensors": 6,
+      "parameters": 10495488
+    }
+  },
+  "local_tensors": 148,
+  "matching": 148,
+  "incompatible": [],
+  "share_by_parameter": 0.7863046882896675,
+  "language_layer_order": true
+}

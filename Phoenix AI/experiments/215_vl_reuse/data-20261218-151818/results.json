@@ -1,0 +1,162 @@
+[
+  {
+    "model": 214,
+    "tiles": 20,
+    "scene": "bus",
+    "calls": 3225,
+    "scheduled_bytes": 11888640000,
+    "vision_s": 21.915031100004853,
+    "image_peak_mib": 307.86328125,
+    "text_peak_mib": 983.37890625,
+    "active_s": 23.073104700008116,
+    "load_s": 1.3410021000017878,
+    "cold_stages_s": 24.414106800009904,
+    "cached_ms": 308.6898000037763,
+    "replay_ms": 1429.696999999578,
+    "answers": [
+      "bus",
+      "yes"
+    ],
+    "sha": "ad002ea852699f5bfa99af79096bb94555702c5f275ad5b01bfef4e84f5f0d2b"
+  },
+  {
+    "model": 214,
+    "tiles": 20,
+    "scene": "dog",
+    "calls": 3225,
+    "scheduled_bytes": 11888640000,
+    "vision_s": 21.570227299998805,
+    "image_peak_mib": 308.00390625,
+    "text_peak_mib": 983.03515625,
+    "active_s": 22.72990440000285,
+    "load_s": 1.3362918999919202,
+    "cold_stages_s": 24.066196299994772,
+    "cached_ms": 298.74849999760045,
+    "replay_ms": 1418.584599996393,
+    "answers": [
+      "dog",
+      "no"
+    ],
+    "sha": "385fed9b7c443cd291dbb700263d5a273ae1b2574fc4834ba40b8fe13fb8b6fd"
+  },
+  {
+    "model": 215,
+    "tiles": 20,
+    "scene": "bus",
+    "calls": 909,
+    "scheduled_bytes": 5026406400,
+    "vision_s": 9.553449100007128,
+    "image_peak_mib": 310.80859375,
+    "text_peak_mib": 983.81640625,
+    "active_s": 10.69895180000458,
+    "load_s": 1.225187600000936,
+    "cold_stages_s": 11.924139400005515,
+    "cached_ms": 303.46080000163056,
+    "replay_ms": 1419.04649999924,
+    "answers": [
+      "bus",
+      "yes"
+    ],
+    "sha": "ad002ea852699f5bfa99af79096bb94555702c5f275ad5b01bfef4e84f5f0d2b"
+  },
+  {
+    "model": 215,
+    "tiles": 20,
+    "scene": "dog",
+    "calls": 909,
+    "scheduled_bytes": 5026406400,
+    "vision_s": 9.44700400000147,
+    "image_peak_mib": 310.765625,
+    "text_peak_mib": 983.98046875,
+    "active_s": 10.62433510000119,
+    "load_s": 1.2352593999967212,
+    "cold_stages_s": 11.859594499997911,
+    "cached_ms": 305.59070000163047,
+    "replay_ms": 1419.2196000003605,
+    "answers": [
+      "dog",
+      "no"
+    ],
+    "sha": "385fed9b7c443cd291dbb700263d5a273ae1b2574fc4834ba40b8fe13fb8b6fd"
+  },
+  {
+    "model": 214,
+    "tiles": 16,
+    "scene": "bus",
+    "calls": 3935,
+    "scheduled_bytes": 11604787200,
+    "vision_s": 25.12489099999948,
+    "image_peak_mib": 307.47265625,
+    "text_peak_mib": 983.9296875,
+    "active_s": 26.269387300002563,
+    "load_s": 1.2343051999996533,
+    "cold_stages_s": 27.503692500002217,
+    "cached_ms": 300.9442999973544,
+    "replay_ms": 1410.2834000004805,
+    "answers": [
+      "bus",
+      "yes"
+    ],
+    "sha": "ad002ea852699f5bfa99af79096bb94555702c5f275ad5b01bfef4e84f5f0d2b"
+  },
+  {
+    "model": 214,
+    "tiles": 16,
+    "scene": "dog",
+    "calls": 3935,
+    "scheduled_bytes": 11604787200,
+    "vision_s": 25.17787110000063,
+    "image_peak_mib": 307.1328125,
+    "text_peak_mib": 983.109375,
+    "active_s": 26.344992099999217,
+    "load_s": 1.380980300004012,
+    "cold_stages_s": 27.72597240000323,
+    "cached_ms": 301.40489999757847,
+    "replay_ms": 1416.6642999989563,
+    "answers": [
+      "dog",
+      "no"
+    ],
+    "sha": "385fed9b7c443cd291dbb700263d5a273ae1b2574fc4834ba40b8fe13fb8b6fd"
+  },
+  {
+    "model": 215,
+    "tiles": 16,
+    "scene": "bus",
+    "calls": 1083,
+    "scheduled_bytes": 4790845440,
+    "vision_s": 10.965323599994008,
+    "image_peak_mib": 309.26953125,
+    "text_peak_mib": 982.85546875,
+    "active_s": 12.107296099995438,
+    "load_s": 1.1949538999979268,
+    "cold_stages_s": 13.302249999993364,
+    "cached_ms": 304.4053000048734,
+    "replay_ms": 1410.0524999957997,
+    "answers": [
+      "bus",
+      "yes"
+    ],
+    "sha": "ad002ea852699f5bfa99af79096bb94555702c5f275ad5b01bfef4e84f5f0d2b"
+  },
+  {
+    "model": 215,
+    "tiles": 16,
+    "scene": "dog",
+    "calls": 1083,
+    "scheduled_bytes": 4790845440,
+    "vision_s": 10.902722099999664,
+    "image_peak_mib": 309.203125,
+    "text_peak_mib": 983.70703125,
+    "active_s": 12.066614600000321,
+    "load_s": 1.3621345000065048,
+    "cold_stages_s": 13.428749100006826,
+    "cached_ms": 303.5851000022376,
+    "replay_ms": 1416.9922999935807,
+    "answers": [
+      "dog",
+      "no"
+    ],
+    "sha": "385fed9b7c443cd291dbb700263d5a273ae1b2574fc4834ba40b8fe13fb8b6fd"
+  }
+]

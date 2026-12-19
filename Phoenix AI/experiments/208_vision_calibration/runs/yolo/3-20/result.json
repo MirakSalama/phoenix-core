@@ -1,0 +1,14 @@
+{
+  "model": "yolo",
+  "tiles": 20,
+  "load_s": 0.08831029999964812,
+  "peak_mib": 249.8515625,
+  "rows": [
+    {
+      "case": "tabby",
+      "ms": 11628.172499998982,
+      "sha": "8e62c756a5bfd9a63b006dbf38a1994d172c31d5de0cd24a8c08f4bd1aa7baf3",
+      "calls": 1642
+    }
+  ]
+}

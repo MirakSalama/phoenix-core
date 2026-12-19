@@ -1,0 +1,82 @@
+{
+ "model": "yolo",
+ "tiles": [
+  16,
+  20
+ ],
+ "sha": "ff93d801821d5b990d2983304a787c1ceadd59e088b2ec83d1d335064bbc9aa0",
+ "operators": [
+  "Add",
+  "Clip",
+  "Concat",
+  "Constant",
+  "Conv",
+  "DequantizeLinear",
+  "Div",
+  "Gather",
+  "MaxPool",
+  "Mul",
+  "QuantizeLinear",
+  "Reshape",
+  "Resize",
+  "Shape",
+  "Sigmoid",
+  "Slice",
+  "Softmax",
+  "Split",
+  "Sub",
+  "Transpose",
+  "Unsqueeze"
+ ],
+ "selected": 20,
+ "performance": {
+  "16": {
+   "model": "yolo",
+   "tiles": 16,
+   "load_s": 0.44561329999851296,
+   "peak_mib": 248.53125,
+   "rows": [
+    {
+     "case": "bus",
+     "ms": 14503.729599997314,
+     "sha": "7b9e42ab5df8d2fb868079999574963422291b1113dd63fccfd59f31937c6c08",
+     "calls": 2053,
+     "ok": true
+    }
+   ]
+  },
+  "20": {
+   "model": "yolo",
+   "tiles": 20,
+   "load_s": 0.10589420000178507,
+   "peak_mib": 250.2578125,
+   "rows": [
+    {
+     "case": "bus",
+     "ms": 11913.113400001748,
+     "sha": "7b9e42ab5df8d2fb868079999574963422291b1113dd63fccfd59f31937c6c08",
+     "calls": 1642,
+     "ok": true
+    }
+   ]
+  }
+ },
+ "bindings": {
+  "DetectionModel_int.onnx": "1f65c211a5f147e7b95d33d2b68334854e01c5e125b4111fe3a99248827c4ea7",
+  "experiments\\208_vision_calibration\\device.py": "7cb4765dbe01a7511186489a8741a7fa93cc61dd39f2ed16c921b793cf9e56ea",
+  "experiments\\208_vision_calibration\\yolo.npz": "255a35ee2d999f3e73d3af6859d8d3b6bd5773568326fa22d3ca8a2868cac9a5",
+  "experiments\\208_vision_calibration\\yolo.json": "c755f08eb94fb8ca25720b5184ba73516fe8ec495feeab636ee10397591af063",
+  "experiments\\208_vision_calibration\\maps.npz": "7a26dd12e0bd40258cc0c4e428280c568e0a57cfbcb9f74fc0e5caf95891ec4b",
+  "experiments\\208_vision_calibration\\yolo-bus.npy": "72575d36dea76f55ea2db85efcdef9b5c7613e83912b5c955aa553ea71427a06",
+  "experiments\\208_vision_calibration\\sixteen.bin": "3462cb5ee0961824037ee826428e7e1d19d50636f27a27ed794c804e87251a0a",
+  "experiments\\208_vision_calibration\\sixteen.xclbin": "b56a613f28b4406fe3794d54d8dcc123c534127f0e7ed3f49460a90ac4663ac9",
+  "experiments\\208_vision_calibration\\twenty.bin": "71eaffe8d9b96ec5da3de0ce6a2996512e9ea3c9ccd55495716be5dbe9b0f332",
+  "experiments\\208_vision_calibration\\twenty.xclbin": "c99057e0b340ce943d0405d86bf04a2b5822c7c93e1bd113f4ff4d5479dc4c27",
+  "experiments\\209_intelligence\\registry.py": "2e31a92cff96b8131e4eb4f07f67602fb9d9004e24eded5d88afee95b7ae3876",
+  "experiments\\209_intelligence\\calibrate.py": "1bc683b954f8f4eb792e05a2cff215134ff5cbb37f0f9a2525b59f202be4a160",
+  "dist\\Phoenix-AI-Portable-win-x64\\App\\runtime\\python\\python.exe": "7ca1fc9f002fb9f26922e7863c854157f8ed5846eb8180f85aabc9fff464f099",
+  "xrt-smi.exe": "2251e68bfb411952e17e149673842ed30cf45e83c1922ae304658e4510d2d58c",
+  "experiments\\npu_direct.py": "529999f299911160985379c5e2e4004c771c9b490e6d4e38bf24fade326e4258"
+ },
+ "mode": "performance"
+}

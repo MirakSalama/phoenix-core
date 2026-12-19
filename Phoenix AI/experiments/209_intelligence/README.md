@@ -1,0 +1,11 @@
+# 209 — Phoenix Core workload recognition
+
+Scope changed to the installed LFM 2.5 230M and YOLOv8. MobileNet, TFLite accuracy work and a new architecture holdout deferred. This is a verified-program registry, not a general compiler. Works with the pinned 066/208 and portable artifacts; unknown graphs, changed weights and unsupported nodes are rejected. Canonical ONNX matching rewrites tensor labels by definition order and discards graph and node names. A renamed graph successfully resolved to the unchanged 208 trained export. This is not evidence of unseen-model support. Local trusted fixtures only.
+
+Performance mode; existing NPU arithmetic and selection. CPU orchestrates, tokenizes, prepares constants, arranges vision tensors, moves buffers and checks outputs. XRT partition assignment is not a live per-tile trace. Default restored. Generation correctness means agreement with historical NPU runs; no separate software oracle.
+
+LFM: original 8 vs 16 compute tiles, 64 positions, five fixed trials (four distinct prompts). Token IDs matched 066 on both. Median decode 66.20 vs 58.09 tok/s; mean full request 607.56 vs 691.49 ms. Peak working sets about 709 vs 937 MiB. The 8-tile run initially failed on pyxrt teardown after writing results. Exiting with live objects fixed it. Only the fresh clean pass was used. One process per layout, no interleaved session repeats. The narrower candidate is fed as the challenger to 207's two-option gate. This uses the old eight-tile engine as a comparison, not a production change.
+
+YOLO: 16 vs 20 at 640 square, 14.504 vs 11.913 s, 249 vs 250 MiB. One fresh bus case confirms prior five-pair choice. All raw and decoded outputs matched the 208 bus digest. Quality limits from 208 remain. No new mAP claim.
+
+Rerun in this folder with normal system Python, NumPy, ONNX and portable Python. Run registry.py for identification tests, calibrate.py for both hardware tests, then route.py with either pinned file as argument. Append --run for the fixed workload replay. Plans include hashes and measurements. Original models must stay installed. Recheck calibration manually after hardware or driver changes. Runtime outputs in runs and replays. No production edits.

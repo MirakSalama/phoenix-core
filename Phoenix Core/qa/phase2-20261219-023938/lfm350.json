@@ -1,0 +1,64 @@
+[
+  {
+    "pid": 15552,
+    "cache": "miss",
+    "load_s": 0.6675236000010045,
+    "wall_s": 2.8372254999994766,
+    "peak_worker_mib": 984.31640625,
+    "columns": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 8,
+    "first_ms": 264.0,
+    "ms": 283.6228000014671,
+    "weight_cache": "native",
+    "decode_tps": 51.4,
+    "input_tokens": 22,
+    "flow": {
+      "workload": "text",
+      "scenario": "independent",
+      "stages": [
+        {
+          "program": "lfm350",
+          "tiles": 8,
+          "strategy": "native-prefill"
+        }
+      ]
+    },
+    "matched": 1
+  },
+  {
+    "pid": 15552,
+    "cache": "resident",
+    "load_s": 0,
+    "wall_s": 1.3834029999998165,
+    "peak_worker_mib": 984.31640625,
+    "columns": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 8,
+    "first_ms": 408.0,
+    "ms": 1172.683800003142,
+    "weight_cache": "native",
+    "decode_tps": 51.0,
+    "input_tokens": 35,
+    "flow": {
+      "workload": "text",
+      "scenario": "independent",
+      "stages": [
+        {
+          "program": "lfm350",
+          "tiles": 8,
+          "strategy": "native-prefill"
+        }
+      ]
+    },
+    "matched": 40
+  }
+]

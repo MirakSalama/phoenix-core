@@ -1,0 +1,150 @@
+[
+  {
+    "pid": 32072,
+    "cache": "miss",
+    "load_s": 2.6437178999985917,
+    "wall_s": 13.989302199996018,
+    "peak_worker_mib": 2016.015625,
+    "columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 20,
+    "first_ms": 3818.962900004408,
+    "ms": 3877.784399999655,
+    "weight_cache": "hit",
+    "prefix_source": "fresh",
+    "cache_read_tokens": 0,
+    "prefill_batch_tokens": 180,
+    "decode_tps": 17.01296558200574,
+    "input_tokens": 182,
+    "flow": {
+      "workload": "text",
+      "scenario": "independent",
+      "stages": [
+        {
+          "program": "lfm3",
+          "tiles": 20,
+          "strategy": "shared-int8",
+          "prefix": "fresh",
+          "prefill": "four-token"
+        }
+      ]
+    },
+    "matched": 2
+  },
+  {
+    "pid": 32072,
+    "cache": "resident",
+    "load_s": 0,
+    "wall_s": 0.9341191999992589,
+    "peak_worker_mib": 2016.015625,
+    "columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 20,
+    "first_ms": 657.8890999953728,
+    "ms": 717.4665999991703,
+    "weight_cache": "hit",
+    "prefix_source": "live",
+    "cache_read_tokens": 183,
+    "prefill_batch_tokens": 20,
+    "decode_tps": 16.797575773200165,
+    "input_tokens": 207,
+    "flow": {
+      "workload": "text",
+      "scenario": "conversation",
+      "stages": [
+        {
+          "program": "lfm3",
+          "tiles": 20,
+          "strategy": "shared-int8",
+          "prefix": "live",
+          "prefill": "four-token"
+        }
+      ]
+    },
+    "matched": 2
+  },
+  {
+    "pid": 32072,
+    "cache": "resident",
+    "load_s": 0,
+    "wall_s": 1.9725774999969872,
+    "peak_worker_mib": 2016.015625,
+    "columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 20,
+    "first_ms": 1162.1390000000247,
+    "ms": 1760.6143999946653,
+    "weight_cache": "hit",
+    "prefix_source": "live",
+    "cache_read_tokens": 208,
+    "prefill_batch_tokens": 48,
+    "decode_tps": 16.71088366497954,
+    "input_tokens": 257,
+    "flow": {
+      "workload": "text",
+      "scenario": "conversation",
+      "stages": [
+        {
+          "program": "lfm3",
+          "tiles": 20,
+          "strategy": "shared-int8",
+          "prefix": "live",
+          "prefill": "four-token"
+        }
+      ]
+    },
+    "matched": 11
+  },
+  {
+    "pid": 32072,
+    "cache": "resident",
+    "load_s": 0,
+    "wall_s": 4.5112856999985524,
+    "peak_worker_mib": 2016.015625,
+    "columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "tiles": 20,
+    "first_ms": 1063.1171999993967,
+    "ms": 4301.330800000869,
+    "weight_cache": "hit",
+    "prefix_source": "checkpoint",
+    "cache_read_tokens": 256,
+    "prefill_batch_tokens": 36,
+    "decode_tps": 16.367674546865103,
+    "input_tokens": 296,
+    "flow": {
+      "workload": "text",
+      "scenario": "resume",
+      "stages": [
+        {
+          "program": "lfm3",
+          "tiles": 20,
+          "strategy": "shared-int8",
+          "prefix": "checkpoint",
+          "prefill": "four-token"
+        }
+      ]
+    },
+    "matched": 54
+  }
+]

@@ -1,0 +1,7 @@
+# 071 · Phoenix native 230M integration
+
+Experiment 070 is in the source and portable lfm25_x8_model.py. The chat result exposes the per-turn count of completed adaptive steps. Only verified eight-tile LFM2.5 230M command streams qualify. The 350M engine, other models, prefill, and histories through 256 keep stock reads. This is the native NPU path used in the Bionic benchmark. The separate Bionic GGUF backend (runtime-publication/runtime/src/ggml-phoenix.cpp) does not execute these attention instructions. Its host-side embedding/attention path is outside the NPU-only scope.
+
+Run verify.py adaptive with the portable Python interpreter against the captured baseline.json. Uses the actual packaged SharedBridge and winui_bridge worker, without opening the UI or changing personal chats. baseline_model.py and baseline_chat.py preserve the prior sources. Preserve the baseline before any rerun. Run boundary.py for a 252–268 position comparison with stock and simulated command upload failure. Logs and JSON contain all observed results.
+
+All 25 generated IDs across three replies matched. Correct Paris, Blue River and Rome. The 1,149-token case took nine adaptive steps including stop selection. Both short cases took zero. One long chat recorded 45.5 vs 47.4 tokens/s over seven timed steps, insufficient for a speed claim. Stock, adaptive and fallback matched at all 17 positions and the final hidden state. The optimization activated at 257. No driver or power changes.

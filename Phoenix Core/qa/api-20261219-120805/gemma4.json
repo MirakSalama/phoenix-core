@@ -1,0 +1,61 @@
+{
+  "openai": {
+    "device": "Phoenix NPU1",
+    "flow": {
+      "workload": "text",
+      "scenario": "short",
+      "stages": [
+        {
+          "program": "gemma",
+          "tiles": 20,
+          "strategy": "joined-int8"
+        }
+      ]
+    },
+    "breath": {
+      "worker": "gemma",
+      "task": "direct",
+      "mode": "guided",
+      "workers": 1,
+      "profile": "gemma/9294978446-1794151550433088700/text-v1/direct",
+      "state": "complete",
+      "duplicates": 0,
+      "evaluation": false,
+      "omitted": 0,
+      "retries": 0,
+      "capacity": 256,
+      "input": 22,
+      "reserved_reply": 24,
+      "tools": 0,
+      "step": 0,
+      "margin": 16,
+      "available": 194,
+      "shortfall": 0,
+      "level": "green",
+      "action": "finished",
+      "estimated": false,
+      "uncached": 22,
+      "cached": 0,
+      "generated": 7,
+      "elapsed_ms": 17106.36,
+      "peak_worker_mib": 2814.22265625
+    },
+    "decode_tokens_per_s": 12.4,
+    "time_to_first_token_s": 1.513,
+    "cache_read_tokens": 0,
+    "generated_ids": [
+      818,
+      5279,
+      529,
+      7001,
+      563,
+      9079,
+      236761
+    ]
+  },
+  "sse": true,
+  "folder": "1797674956762193000",
+  "calls": 4,
+  "pid": 20824,
+  "tiles": 20
+}

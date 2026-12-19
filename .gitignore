@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+*.log
+*.sqlite*
+*.gguf
+*.safetensors
+*.onnx
+*.xclbin
+*.bin
+*.npz
+*.npy
+*.dll
+*.exe
+*.pdb
+*.zip
+*.env
+.env*
+.venv/
+**/obj/
+**/bin/
+Phoenix Core/dev/
+Phoenix Core/profiles/
+Phoenix Core/runs/
+Phoenix Core/qa/sdk51/
+Phoenix AI/dist/*/Models/
+Phoenix AI/dist/*/App/runtime/
+Phoenix AI/dist/*/App/cache/
+**/test-home/
+**/private/

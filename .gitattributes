@@ -1,0 +1,4 @@
+# Preserve the exact bytes of files referenced by device and calibration manifests.
+* -text
+*.png binary
+*.ico binary

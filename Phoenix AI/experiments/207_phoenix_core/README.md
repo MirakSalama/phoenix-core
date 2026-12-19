@@ -1,0 +1,21 @@
+# 207 — Phoenix Core v1
+
+Local prototype for Ryzen 5 8645HS. No production changes. Two explicit direct-XRT adapters and four scenario policies. No generic ONNX or GGUF compiler. No CPU or GPU inference fallback. The CPU runs Python orchestration, tokenization, input/embedding lookup, buffer transfers, measurement and checks. The assigned partition is verified by process ID and XRT before and after each worker. This does not measure individual tile occupancy.
+
+## Use from this directory
+
+- python core.py both --refresh calibrates both models. Use gemma or vision for one. Omit --refresh to reuse matching profiles automatically. Use normal Python with NumPy and the existing Phoenix portable runtime. The NPU must be free. The controller sets Performance for the batch and restores the starting mode on normal exit or exceptions. Avoid forced termination.
+- python core.py gemma --input examples/prompt.txt runs a short UTF-8 prompt with the 204 INT8 joined text engine. Limit 256 positions, including up to 48 answer tokens. Keep inputs short. Short means at most 64 UTF-8 bytes, a heuristic. Mixed covers the rest.
+- python core.py vision --input examples/full.npy processes 80 patches. Use small.npy for 16. Format signed INT8 [N,4,16,16], 32x32 luma minus 128 with 2x2 pixel unshuffle. Output unsigned [N,4,8,8] gives the center 16x16 after pixel shuffle. Small requests pad four slots on the 20-tile plan. Each CLI invocation opens a fresh worker. Input copies, answers and outputs stay locally in runs.
+- python -B test_core.py checks decisions, reference rejection, profile invalidation, rollback and routing against existing profiles. python -B acceptance.py exercises cached inference on hardware. Run calibration first if files changed.
+- To rebuild vision, use python export.py and python fixture.py then run build.ps1 in PowerShell with the installed IRON toolchain. Rebuild after any training weight change as the weights are compiled in. The four valid 3x3 convolutions, fixed-point rescaling, activation, residual and clipping run on each tile. Straight vertical paths use the adjacent port for column zero. Compiler and linker derived from 169. Gemma needs the original 204/revisit scripts, fused images, selectors, model and portable Python. Its adapter depends on that loader's source layout.
+
+## Calibration and evidence
+
+Five matched blocks per model with alternating order, separate processes and identical inputs. Default 20. Switch to 16 only for five wins with median latency saving at least 5% and above three times median absolute deviation. Failed references abort before atomic profile replacement. Profiles include mode, adapter, runtime, model and artifact metadata with hashes of smaller files. Large files use size and modification time. Recalibrate manually after driver or machine changes. No tuning of arbitrary layer splits. Policy tests cover a synthetic 16-tile win.
+
+Gemma short uses first requests after load, one repeated Paris question. Mixed uses five timed requests after warmup, including correction, arithmetic, sorting and counting. All generated IDs matched 204 on both layouts, including its arithmetic error. This establishes parity only. Mixed means 3.703 seconds on 20 vs 3.682 on 16, median generation 11.6 tok/s each. Short means 2.270 vs 2.224 seconds. Both retained 20. Median cached weight load 3.06 vs 3.16 seconds. Peak worker working set 2814 vs 2812 MiB. No cold weight conversion timed. New question answered Tokyo. Original paired Gemma records reused after verifying identical Gemma execution code.
+
+Vision uses 206's trained denoiser, 80 overlapping crops from one held-out frame, plus a subset of 16. Q22 failed the initial error gate. Q34 matched the archived INT8 reference exactly on both layouts, including all 20,480 output pixels for 80 patches. MSE versus clean fell from 140.75 to 48.76. Mean full batch 12.03 vs 14.87 ms including transfers, small batch 3.01 vs 2.98 ms. Both retained 20. Peak worker working set about 107 MiB. No evidence of full-frame real-time speed or superiority to classical filtering.
+
+See acceptance.log, policy.log, profiles and corresponding runs for per-trial outputs, partition reports and timings. The first smoke check and earlier build logs are retained separately. No generalization beyond these workloads assumed.

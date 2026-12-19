@@ -1,0 +1,46 @@
+[
+  {
+    "cache": "miss",
+    "ids": 11,
+    "flow": {
+      "workload": "text",
+      "scenario": "independent",
+      "stages": [
+        {
+          "program": "lfm",
+          "tiles": 8,
+          "strategy": "batched-history",
+          "prefix": "fresh",
+          "history": "standard",
+          "prefill": "batched"
+        }
+      ]
+    },
+    "load": 6.050275499997952,
+    "memory_mib": 1072.15625,
+    "ms": 235.41000000113854,
+    "tps": 71.4
+  },
+  {
+    "cache": "hit",
+    "ids": 8,
+    "flow": {
+      "workload": "text",
+      "scenario": "independent",
+      "stages": [
+        {
+          "program": "lfm",
+          "tiles": 8,
+          "strategy": "batched-history",
+          "prefix": "fresh",
+          "history": "standard",
+          "prefill": "batched"
+        }
+      ]
+    },
+    "load": 5.776414499996463,
+    "memory_mib": 1072.16015625,
+    "ms": 189.35359999886714,
+    "tps": 73.5
+  }
+]

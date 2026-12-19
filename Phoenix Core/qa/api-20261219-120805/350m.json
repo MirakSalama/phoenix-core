@@ -1,0 +1,55 @@
+{
+  "openai": {
+    "device": "Phoenix NPU1",
+    "flow": {
+      "workload": "text",
+      "scenario": "independent",
+      "stages": [
+        {
+          "program": "lfm350",
+          "tiles": 8,
+          "strategy": "native-prefill"
+        }
+      ]
+    },
+    "breath": {
+      "worker": "lfm350",
+      "task": "direct",
+      "mode": "guided",
+      "workers": 1,
+      "profile": "lfm350/708984464-1794170983212463300/text-v1/direct",
+      "state": "complete",
+      "duplicates": 0,
+      "evaluation": false,
+      "omitted": 0,
+      "retries": 0,
+      "capacity": 256,
+      "input": 22,
+      "reserved_reply": 24,
+      "tools": 0,
+      "step": 0,
+      "margin": 16,
+      "available": 194,
+      "shortfall": 0,
+      "level": "green",
+      "action": "finished",
+      "estimated": false,
+      "uncached": 22,
+      "cached": 0,
+      "generated": 1,
+      "elapsed_ms": 2859.4,
+      "peak_worker_mib": 985.55859375
+    },
+    "decode_tokens_per_s": 48.5,
+    "time_to_first_token_s": 0.268,
+    "cache_read_tokens": 0,
+    "generated_ids": [
+      41677
+    ]
+  },
+  "sse": true,
+  "folder": "1797674943168316000",
+  "calls": 4,
+  "pid": 30236,
+  "tiles": 8
+}

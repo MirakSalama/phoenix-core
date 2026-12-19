@@ -1,0 +1,7 @@
+# 072 · LFM2.5 230M GGUF on the eight-tile Phoenix NPU decoder
+
+Run compare.py with portable Python. Requires local LiquidAI Q4_K_M GGUF in the Bionic library, Phoenix portable installation, native 230M data, and the GGUF Python reader from gemma-iron-env. No shipped code changes. The isolated harness substitutes the GGUF loader during construction, verifies all 132 tensors read and distinct embeddings, then restores the default loader for the reference. Both use Phoenix's tokenizer, prompt template and NPU kernel. Weight unpacking to BF16 is CPU work once during loading. No per-token CPU or GPU inference. Not packed arithmetic or Bionic plug-in execution.
+
+First run recorded in first.json. Initial 24-token budget truncated math and paint questions. expand.py repeated only these with 128 tokens, preserving timings and remaining replies in results.json. compare.py now uses those budgets. Both scored 7/8 by expected answer presence, both missed green. Wording differed. The small quiz cannot establish equivalent general accuracy.
+
+Six matched 31-step timed samples with fixed next inputs after warmup, median tokens/s for native vs GGUF source: short 60.68 vs 61.05, long 46.73 vs 46.48. All long steps used adaptive history reads. One-time initialization in fixed order GGUF first 6.67 s vs native 1.28 s, not a controlled cold-cache comparison. Weight files 153406304 vs 459401112 bytes. No reduction expected in steady-state working weight size. No driver or power changes.
