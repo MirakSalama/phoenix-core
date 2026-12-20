@@ -14,6 +14,7 @@ def prefill_choice(samples):
     return 'scalar' if saving>=.05 and saving>3*mad and min(gains)>0 else 'batched'
 
 PROGRAMS = {
+    **{name:{16:'ternary'} for name in ('bonsai2','bonsai4','bonsai9','bonsai27')},
     'lfm': {8:'batched-history', 16:'scalar-short'},
     'lfm350': {8:'native-prefill'},
     'lfm3': {20:'shared-int8'},
@@ -63,7 +64,7 @@ def classify(name, job, image_key=None, current=None):
         return 'detection'
     if name=='lfm350':
         return 'independent'
-    if name not in ('lfm','lfm3'):
+    if name not in ('lfm','lfm3') and not name.startswith('bonsai'):
         raise ValueError('Unsupported workload')
     if job.get('reset'):
         return 'independent'
@@ -90,6 +91,10 @@ def completed(decision, row):
     stage = decision['stages'][-1]
     if stage['program'] in ('lfm3','lfm','vl'):
         stage['prefix'] = row.get('prefix_source') or ('live' if row.get('cache_read_tokens') else 'fresh')
+    if stage['program'].startswith('bonsai'):
+        if row.get('kernel'):stage['kernel']=row['kernel']
+        stage.update(strategy=row['strategy'],dominant=row['dominant'],auxiliary_tiles=8,calibration_hit=row['calibration_hit'],
+                     matrix_group=row['matrix_group'],vector_group=row['vector_group'])
     if 'prefill_batch_tokens' in row:
         stage['prefill'] = 'four-token' if row['prefill_batch_tokens'] else 'single-token'
     if 'adaptive_steps' in row:

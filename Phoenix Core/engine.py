@@ -1,7 +1,7 @@
 """Phoenix Core local development engine. No CPU or GPU inference fallback."""
 import argparse, contextlib, hashlib, json, os, subprocess, sys, tempfile, time, winreg
 import threading
-import flow
+import flow, bonsai_core as bonsai
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -14,7 +14,7 @@ import compat
 LFM3 = route.P/'Models/lfm3-1.7b/model.safetensors'
 VL = E/'214_lfm2_vl'
 PHASE1 = ROOT/'phase1.json'
-MODELS = {'lfm':TEXT, 'yolo':VISION, 'lfm3':LFM3,
+MODELS = {**bonsai.PATHS, 'lfm':TEXT, 'yolo':VISION, 'lfm3':LFM3,
           'lfm350':route.P/'Models/lfm25-350m/model.safetensors',
           'gemma':route.P/'Models/gemma4-e2b/model.safetensors',
           'vl':VL/'model/model.safetensors','denoise':E/'207_phoenix_core/twenty.xclbin'}
@@ -193,8 +193,8 @@ def profile(name, host, cache, imported=None):
 def prepare(name, inputs, limit, temp):
     if not inputs or len(inputs)>8:
         raise ValueError('Provide 1 to 8 independent requests')
-    if name in ('lfm3','lfm'):
-        capacity = 1024 if name=='lfm3' else 4096
+    if name in ('lfm3','lfm') or name in bonsai.PATHS:
+        capacity = 4096 if name=='lfm' else 1024
         if type(limit) is not int or not 1<=limit<capacity:
             raise ValueError(f'Output limit must be between 1 and {capacity-1}')
         jobs = []
@@ -289,6 +289,18 @@ def reference(name, row):
 
 def plan(model, cache, *, resolved=None):
     name,imported = resolved or binding(model)
+    if name in bonsai.PATHS:
+        host=hardware()
+        files=[ROOT/'bonsai_core.py',ROOT/'flow.py',bonsai.LAB/'ternary.py',bonsai.LAB/'ternary_model.py',
+               *sorted(bonsai.LAB.glob('*.xclbin')),*sorted(bonsai.LAB.glob('*.bin'))]
+        files.extend(bonsai.optimizer.FILES)
+        resident=bonsai.bonsai_resident.available(name)
+        if resident:files.extend(bonsai.bonsai_resident.files(name))
+        revision=hashlib.sha256(json.dumps([host,bonsai.FILES[name],[sha(f) for f in files]],sort_keys=True).encode()).hexdigest()
+        path=cache/(name+'-'+revision+'.json')
+        evidence=('225' if name=='bonsai2' else '226') if resident else '219/220/221'
+        record=dict(model=name,tiles=16,auxiliary_tiles=8,evidence=evidence,device='Phoenix NPU1')
+        return path,record,dict(record,cache='hit' if path.exists() else 'miss'),None
     path, record, hit, row = profile(name,hardware(),cache,imported)
     summary = {k:v for k,v in record.items() if k!='source_hashes'}
     # Reuse observed worker peaks, without allocating buffers during inspection.
@@ -374,6 +386,7 @@ class Session:
     def _launch(self,name,tiles):
         self._stop()
         extra=[]
+        if name in bonsai.PATHS:extra=[self.path]
         if 'checkpoint' in self.record:
             extra=[self.imported,self.record['checkpoint']['sha256'],self.summary['prefill']]
         self.proc = subprocess.Popen(
@@ -434,7 +447,10 @@ class Session:
 
     def _send(self,jobs):
         proc = self.proc
-        timer = threading.Timer(60+(120 if self.record['model'] in ('lfm3','lfm') else 45)*len(jobs),proc.kill)
+        seconds=60+(120 if self.record['model'] in ('lfm3','lfm') else 45)*len(jobs)
+        if self.record['model'] in bonsai.PATHS:
+            seconds=120+sum((len(j.get('tokens',[])) or bonsai.CAPACITY)+j['limit'] for j in jobs)*8
+        timer = threading.Timer(seconds,proc.kill)
         timer.daemon = True
         timer.start()
         try:
@@ -466,10 +482,11 @@ class Session:
 
     def chat(self,messages,limit,*,on_text=None):
         """Accept a complete text transcript. Never infer missing conversation history."""
-        maximum={'lfm':4095,'lfm350':255,'gemma':48}.get(self.model)
+        bonsai_chat=self.model in bonsai.PATHS
+        maximum=bonsai.CAPACITY-1 if bonsai_chat else {'lfm':4095,'lfm350':255,'gemma':48}.get(self.model)
         if not maximum or type(limit)!=int or not 1<=limit<=maximum:
             raise ValueError('Unsupported model or output budget')
-        job=prepare('lfm',[dict(messages=messages,reset=len(messages)==1)],limit,None)[0]
+        job=prepare(self.model if bonsai_chat else 'lfm',[dict(messages=messages,reset=len(messages)==1)],limit,None)[0]
         job.update(stream=on_text is not None,client=True)
         if self.model in ('lfm350','gemma'):
             job['prompt']='\n'.join(m['content'] for m in messages)
@@ -480,10 +497,11 @@ class Session:
 
     def generate_ids(self,ids,limit,*,reset=False,on_text=None):
         """LFM3 bridge entry point for already templated chat or completion tokens."""
-        if (self.model!='lfm3' or not isinstance(ids,list) or not 0<len(ids)<1024 or
-                any(type(i)!=int or not 0<=i<128000 for i in ids) or
+        vocab=248320 if self.model in bonsai.PATHS else 128000
+        if (self.model not in ('lfm3',*bonsai.PATHS) or not isinstance(ids,list) or not 0<len(ids)<1024 or
+                any(type(i)!=int or not 0<=i<vocab for i in ids) or
                 type(limit)!=int or not 0<limit<=1024-len(ids)):
-            raise ValueError('Invalid LFM3 token input or output budget')
+            raise ValueError('Invalid token input or output budget')
         job=dict(tokens=list(ids),limit=limit,reset=bool(reset),stream=on_text is not None)
         return self._locked(None,limit,job,on_text)
 
@@ -509,7 +527,7 @@ class Session:
             return self.run([item],limit)
         if image is not None:
             raise ValueError('Images require the vl model')
-        if resolve(self.model) not in ('lfm3','lfm'):
+        if resolve(self.model) not in ('lfm3','lfm',*bonsai.PATHS):
             raise ValueError('Conversation mode requires lfm, lfm3 or vl')
         messages = self.history+[dict(role='user',content=prompt)]
         result = self.run([dict(messages=messages,reset=not self.history)],limit)
@@ -558,7 +576,7 @@ class Session:
         self.count += 1
         summary.update(result,wall_s=time.perf_counter()-start)
         metrics = dict(summary,rows=[{k:v for k,v in r.items() if k in
-                       ('ms','first_ms','decode_tps','calls','flow','prefix_source',
+                       ('ms','first_ms','decode_tps','calls','flow','timing_ms','dominant','strategy','exact','calibration_hit','matrix_group','vector_group','prefix_source',
                         'prefill_batch_tokens','adaptive_steps','cache_read_tokens')} for r in result['rows']])
         (self.folder/f'metrics-{self.count}.json').write_text(json.dumps(metrics,indent=2))
         return summary

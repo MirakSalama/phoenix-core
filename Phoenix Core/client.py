@@ -17,6 +17,7 @@ from local_context import response_budget
 
 # CLI alias, public ID, Core binding and compiled context.
 MODELS={
+    **{name:(name+'b-ptq-npu',name,engine.bonsai.CAPACITY) for name in engine.bonsai.PATHS},
     'auto':('phoenix-auto-npu','auto',1024),
     '230m':('lfm2.5-230m-npu','lfm',4096),
     '350m':('lfm2.5-350m-npu','lfm350',256),
@@ -53,7 +54,10 @@ def open_chat(alias,*,evaluation=None):
         return AutoChat(evaluation)
     _,binding,capacity=MODELS[alias]
     policy=Intelligence(binding,engine.MODELS[binding],engine.ROOT/'profiles',evaluation=evaluation)
-    chat=Chat(policy) if binding=='lfm3' else TextChat(binding,capacity)
+    if binding in engine.bonsai.PATHS:
+        chat=BonsaiChat(binding,capacity)
+    else:
+        chat=Chat(policy) if binding=='lfm3' else TextChat(binding,capacity)
     chat.policy=policy
     chat.session.on_breath=policy.measure
     return chat
@@ -119,6 +123,34 @@ class TextChat:
 
     def close(self):
         self.session.close()
+
+
+class BonsaiChat(TextChat):
+    vocab_size=248320
+    template=engine.bonsai.TEMPLATE
+    render=staticmethod(engine.bonsai.render)
+    def __init__(self,binding,capacity):
+        super().__init__(binding,capacity)
+        self.tokenizer=engine.bonsai.get_tokenizer(engine.bonsai.verify(binding))
+        self.model=SimpleNamespace(cache_status='resident-on-demand')
+        self.consumed=False
+
+    def _answer(self,messages,limit,on_text):
+        ids=self.tokenizer.encode(self.render(messages),add_special_tokens=False).ids
+        callback=(lambda part:on_text(part,False)) if on_text else None
+        return self.respond_ids(ids,limit,callback)
+
+    def respond_ids(self,ids,limit,on_text=None):
+        check_window(self.capacity,len(ids),limit,self.policy.measure)
+        result=self.session.generate_ids(ids,limit,reset=not self.consumed,on_text=on_text)
+        self.consumed=True
+        row=result['rows'][0]
+        return dict(response=row['text'],generated_ids=row['ids'],generated_tokens=len(row['ids']),
+                    prompt_tokens=len(ids),prompt_tokens_processed=len(ids)-row['cache_read_tokens'],
+                    cache_read_tokens=row['cache_read_tokens'],capacity=self.capacity,
+                    time_to_first_token_s=row['first_ms']/1000,decode_tokens_per_s=row['decode_tps'],
+                    stopped_on_eos=row['stopped_on_eos'],generation_stop=row['generation_stop'],
+                    peak_worker_mib=result['peak_worker_mib'],flow=row['flow'],device='Phoenix NPU1')
 
 
 class Chat:

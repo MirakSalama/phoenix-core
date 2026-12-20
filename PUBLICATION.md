@@ -2,6 +2,12 @@
 
 This is the Phoenix Core 1.0 source snapshot. The Phase 6 measurements remain available as historical evidence. Its offline policy tests and report can run independently of the AMD driver. The release workflow does not package model weights, installers, device binaries or a complete copy of any other application.
 
+## Ternary Bonsai source
+
+The selected files in experiments 219–226 include the registered model readers, resident programs and kernel source. Experiments 032 and 050 supply common GGUF and attention code. Keep the Phoenix AI and Phoenix Core folders adjacent. The BionicData directory sits alongside their parent directory. The packer DLL and compiled device programs are excluded. Locally rebuilt native code must be independently verified before updating a build-specific hash. The public tree includes neither the private test environment nor an installer.
+
+Model weights belong to their respective publishers. See the [PrismML model collection](https://huggingface.co/prism-ml) for checkpoints and terms. The Bionic adapter source and staging instructions live in [the runtime repository](https://github.com/MirakSalama/phoenix-xdna1-runtime/tree/main/bonsai).
+
 ## Reproducing results
 
 - The four phase6 directories in Phoenix Core/qa contain the control and policy measurements from a fixed six-task workload. The numerical results come from the original hardware runs. The report script reads those records without accessing a device.

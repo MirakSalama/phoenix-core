@@ -194,7 +194,10 @@ def run():
         raise ValueError('Invalid device plan')
     nd.require_phoenix()
     start = now()
-    if name=='lfm3':
+    if name.startswith('bonsai'):
+        import bonsai_core
+        predict=bonsai_core.load(name,emit_delta,Path(sys.argv[4]))
+    elif name=='lfm3':
         import lfm3
         predict = lfm3.load()
     elif name in ('lfm350','gemma'):

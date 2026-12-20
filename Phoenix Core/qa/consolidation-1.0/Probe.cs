@@ -23,7 +23,7 @@ var worker = Activator.CreateInstance(type, instance, null, [app,receive,exit,mo
 try
 {
     if (!(bool)type.GetProperty("UsesCore", instance).GetValue(worker)) throw new Exception("Wrong provider");
-    using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(115));
+    using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(args[1].StartsWith("Bonsai") ? 360 : 115));
     while (true)
     {
         var evt = await queue.Reader.ReadAsync(deadline.Token);

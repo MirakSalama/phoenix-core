@@ -81,7 +81,7 @@ class Handler(BaseHTTPRequestHandler):
         if path=='/props' and s.raw:
             return self.send_json(dict(model_path=str(s.model_path),total_slots=1,cache=s.chat.model.cache_status,
                 default_generation_settings=dict(n_ctx=s.ctx,params=dict(temperature=0)),
-                chat_template=engine.LFM3.with_name('chat_template.jinja').read_text(encoding='utf8'),
+                chat_template=getattr(s.chat,'template',None) or engine.LFM3.with_name('chat_template.jinja').read_text(encoding='utf8'),
                 modalities=dict(vision=False,audio=False)))
         self.fail('Unsupported route',404)
 
@@ -116,7 +116,7 @@ class Handler(BaseHTTPRequestHandler):
             if path=='/detokenize':
                 return self.send_json(dict(content=chat.tokenizer.decode(req['tokens'],skip_special_tokens=False)))
             if path=='/apply-template':
-                return self.send_json(dict(prompt=render_chat(transcript(req['messages']))))
+                return self.send_json(dict(prompt=getattr(chat,'render',render_chat)(transcript(req['messages']))))
         if req.get('model',req.get('name',s.name)) not in (s.name,s.name+':latest'):
             return self.fail('Model is not loaded',404)
         if path=='/api/show':
@@ -145,7 +145,7 @@ class Handler(BaseHTTPRequestHandler):
         stream=req.get('stream',ollama)
         if type(stream)!=bool: raise ValueError('Invalid stream option')
         if native or plain:
-            if not s.raw: raise ValueError('Raw completions require LFM3')
+            if not s.raw: raise ValueError('Raw completions require LFM3 or Bonsai')
             ids=req['prompt']
             if isinstance(ids,str): ids=chat.tokenizer.encode(ids,add_special_tokens=False).ids
         else:
@@ -155,7 +155,7 @@ class Handler(BaseHTTPRequestHandler):
                 if req.get('system'): messages.insert(0,dict(role='system',content=req['system']))
             messages=transcript(messages)
         if native or plain:
-            if not isinstance(ids,list) or not 0<len(ids)<s.ctx or any(type(i)!=int or not 0<=i<128000 for i in ids):
+            if not isinstance(ids,list) or not 0<len(ids)<s.ctx or any(type(i)!=int or not 0<=i<getattr(chat,'vocab_size',128000) for i in ids):
                 raise ValueError('Invalid tokens or context too long')
             limit=min(limit,s.ctx-len(ids))
             if unlimited:
@@ -210,7 +210,7 @@ class Handler(BaseHTTPRequestHandler):
                 if native and not req.get('cache_prompt'): chat.consumed=[]
                 result=chat.policy.run([dict(role='user',content='')],None,
                     lambda _:chat.respond_ids(ids,limit,on_text=callback))
-            elif s.raw:
+            elif s.raw and not hasattr(chat,'template'):
                 # LFM3 can revise the entire visible prefix after a late closing
                 # reasoning tag. HTTP streams cannot retract bytes like WinUI can.
                 # Keep raw IDs for accounting, but emit only the final visible answer.
@@ -265,7 +265,7 @@ def serve(alias,port,*,keys=(),model_path=None,context=None,shutdown_on_eof=Fals
         server.modified=stamp()
         server.model_path=model_path or engine.MODELS.get(binding)
         server.ctx=context or capacity
-        server.raw=binding=='lfm3'
+        server.raw=binding=='lfm3' or binding in engine.bonsai.PATHS
         server.chat=open_chat(alias,evaluation=evaluation)
         try:
             if shutdown_on_eof:

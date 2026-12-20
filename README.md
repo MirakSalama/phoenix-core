@@ -4,6 +4,15 @@
 
 [Personal website](https://miraksalama.github.io/) · [Project page](https://miraksalama.github.io/phoenix-core/) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/) · [Phase 6 results](Phoenix%20Core/qa/PHASE6.md) · [Research archive](https://github.com/MirakSalama/xdna-first-gen-is-alive)
 
+## Ternary Bonsai on AMD XDNA 1
+
+Phoenix Flow selects the resident 225 kernel for 2B and 226 for the larger checkpoints. New profiles must match the reference token, full vocabulary scores and recurrent and attention state before caching.
+
+Phoenix Core, Phoenix AI and Bionic returned identical token IDs on one shared prompt per model. Generation ranged from 5.50–5.55 tokens/s for 2B to 0.61 tokens/s for 27B. These are NPU-only text results with 16 compute tiles. This source update requires the matching checkpoints, runtime and compiled NPU programs.
+
+[Validation results](https://github.com/MirakSalama/phoenix-core/blob/main/Phoenix%20Core/qa/bonsai226/RESULTS.md) · [Bonsai experiments](https://github.com/MirakSalama/xdna-first-gen-is-alive#219) · [Replay the recurrent update](https://miraksalama.github.io/silicon-lab/#226)
+
+
 ## One conversation across Phoenix AI and Bionic
 
 The same LFM3 1.7B model answered a scheduling question and a follow-up identically in the compiled Phoenix AI engine and Bionic’s desktop service. The second turn reused 184 tokens. [Read the validation record](Phoenix%20Core/qa/consolidation-1.0/RESULTS.md).
@@ -38,7 +47,7 @@ python -B "Phoenix Core/check6.py"
 
 This is a **source preview**. A clone alone cannot run hardware inference. The live harness uses AMD XRT, the matching Phoenix portable Python environment, verified model exports, compiled device programs and calibration fixtures. Several paths still refer to the original Windows development layout. The [runtime guide](Phoenix%20Core/README.md) describes those inputs and their locations. Keep the original model and program verification checks enabled.
 
-- [Core and Flow](Phoenix%20Core/) own resident model sessions, scheduling, input validation and XRT partition checks. Text adapters cover LFM 2.5 230M and 350M, LFM3 1.7B and Gemma 4 E2B. Separate vision paths cover YOLOv8, LFM2-VL 450M and luma denoising.
+- [Core and Flow](Phoenix%20Core/) own resident model sessions, scheduling, input validation and XRT partition checks. Text adapters cover LFM 2.5 230M and 350M, LFM3 1.7B, Gemma 4 E2B and the four Ternary Bonsai checkpoints. Separate vision paths cover YOLOv8, LFM2-VL 450M and luma denoising.
 - [Phoenix Intelligence](Phoenix%20Core/intelligence.py) deduplicates explicitly sourced evidence and checks the token budget. Guided is the default. Assisted and independent modes require reviewed evidence. No policy can grant new permissions.
 - [Local API](npu-openai/README.md) serves text on loopback. The development tests used the OpenAI and Ollama SDKs, OpenCode, llama.cpp in client mode, an LM Studio REST format and the Bionic desktop service. There is no general GGML device backend here.
 - [Terminal](Phoenix%20AI/apps/phoenix_terminal/) and [WinUI](Phoenix%20AI/apps/npu_chat_winui/) contain the client changes. [Device work](Phoenix%20AI/experiments/) includes the relevant calibration code, kernel sources and selected fixtures. The host owns test execution and edit approval. Run repairs only in a trusted project.

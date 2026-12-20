@@ -6,6 +6,36 @@ Run from this directory on the Ryzen 5 8645HS development laptop with system Pyt
 
 The same Session and CLI now cover LFM 2.5 230M and 350M, LFM3 1.7B, Gemma 4 E2B text, YOLOv8, packed luma denoising and LFM2-VL 450M. Only verified exports and fixed paths are supported. All model arithmetic runs on the NPU in Performance mode. The host selects programs, tokenizes, resizes and packs input, transfers data, prepares constants, decodes output and checks results. There is no alternate inference provider.
 
+## Local Bonsai text support
+
+Use the Phoenix AI portable app in Manual mode with NPU selected. Under Chat model,
+choose Bonsai 2 (2B, 4B or 9B) or Bonsai 2.5 (27B). The same four verified PTQ1_0
+files already in the Bionic library are shared. In Bionic choose **Phoenix Core
+1.0 · Bonsai NPU** as the GGUF backend, then load the matching text model. Switch
+back to the previous runtime before opening unrelated models. Keep one NPU
+session open at a time. Greedy text only, 1,024 positions including history
+and output. Long prompts can take minutes. Image projections and tools are unsupported.
+
+All three clients load bonsai_core.py from this workspace. Keep the numbered
+Phoenix AI experiment directories and XRT programs in place. The 2B model
+uses the 225 resident layer engine. The 4B, 9B and 27B models use 226's
+fused recurrent update and vector transforms with 225's weight layout.
+The Windows host packs weights and schedules work. Inference runs on the
+NPU using 16 compute tiles and smaller eight-tile auxiliary programs.
+
+Each worker verifies the checkpoint. On a new program, model or hardware
+profile, Core runs one calibration token, reads back the device state and
+checks the selected ID and a digest of all vocabulary scores, recurrence,
+convolution history and attention state against the pinned reference.
+A mismatch stops loading. Only the verified schedule is cached on disk.
+The conversation starts empty and model buffers remain resident per worker.
+Restart an existing model session to load a new engine revision.
+
+Flow reports the selected kernel in its Bonsai stage. Older workspace
+installations missing the resident programs retain the earlier 219–221 NPU
+optimizer. Run metrics include synchronization and worker setup separately.
+See qa/bonsai226.py and qa/verify_bonsai226.py for the deployed parity tests.
+
 ## Experiment 218 routing
 
 Phoenix AI and the guided Core terminal use the CPU to handle clear source choices. Ambiguous requests go to D1 Omni 600M on RTX Vulkan. This optional decision step runs separately from answer generation on the NPU. The desktop keeps its decision-router setting. To disable D1 in the Core terminal, set PHOENIX_CORE_D1 to 0 before starting it. The terminal can flag a need for live sources but has no automatic browsing permission.
@@ -18,7 +48,7 @@ Supply a local file as the model argument. Core recognizes installed aliases, by
 
 The exact 072 LFM2.5 230M Q4_K_M GGUF uses its own weights. The original loader checks the architecture and converts the 132 tensors to BF16 on the host during loading. All inference runs on the eight-tile NPU path. The existing LFM3 QAD Q4_0 GGUF serves as a verified identifier for the companion native LFM3 INT8 weights as in the original Bionic adapter. Other GGUFs fail closed.
 
-    python -B engine.py "D:/Dev/BionicData/models/LiquidAI/LFM2.5-230M-GGUF/LFM2.5-230M-Q4_K_M.gguf" "What is the capital of Italy?" --limit 24
+    python -B engine.py "../../BionicData/models/LiquidAI/LFM2.5-230M-GGUF/LFM2.5-230M-Q4_K_M.gguf" "What is the capital of Italy?" --limit 24
 
 For another local BF16 checkpoint with the exact LFM2.5 230M tensor names, shapes, layout semantics and native tokenizer, provide a trusted sibling file named <stem>.phoenix.json. Required fields are architecture (lfm25-230m), sha256 (file), tokenizer_sha256 (native tokenizer), prompt (one user message) and expected (2–32 greedy token IDs including terminal ID 7 if emitted). Supply independent reference IDs. Tensor shapes alone cannot verify training, semantics or quality. No model-supplied code is executed. A new BF16 derivative still needs a live check with its own reference.
 
