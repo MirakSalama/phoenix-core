@@ -4,7 +4,7 @@ From this folder run the PowerShell launcher with one model. It uses the existin
 
     .\start.ps1 -Model lfm3
 
-Choose 230m (default), 350m, lfm3, gemma4 or auto. The auto chat ID is phoenix-auto-npu. It uses 230M for a cold greeting and LFM3 for regular work. Pinned model IDs are in opencode.example.json. Start only one NPU owner at a time. Exit with Ctrl+C before switching to a different model or starting the desktop preview. This development gateway binds to loopback only. By default any local process can call it. To require a bearer key run server.py with --api-key. Browser-origin requests are rejected.
+Choose 230m (default), 350m, lfm3, gemma4 or auto. The auto chat ID is phoenix-auto-npu. It uses 230M for a greeting and LFM3 for regular work. Pinned model IDs are in opencode.example.json. Start only one NPU owner at a time. Exit with Ctrl+C before switching to a different model or starting the desktop preview. This development gateway binds to loopback only. By default any local process can call it. To require a bearer key run server.py with --api-key. Browser-origin requests are rejected.
 
 Phase 6 returns the context forecast, selected policy and worker measurements in phoenix.breath. Read /phoenix/status for the active or last request. Use the optional phoenix.evidence field for individually sourced records and phoenix.max_autonomy to cap guidance. See the sibling Phoenix Core qa/PHASE6.md for examples of the rollout and validation limits.
 

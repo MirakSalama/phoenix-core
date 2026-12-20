@@ -10,23 +10,24 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from client import MODELS,open_chat,render_chat,engine
+from client import MODELS,open_chat,render_chat,engine,app,transcript
+sys.path.append(str(app))
 
 
-def transcript(messages):
-    if not isinstance(messages,list):
-        raise ValueError('Expected messages')
-    clean=[]
-    for item in messages:
-        if not isinstance(item,dict) or item.get('images') or item.get('tool_calls'):
-            raise ValueError('Text messages only')
-        content=item.get('content')
-        if isinstance(content,list):
-            if not all(isinstance(x,dict) and x.get('type')=='text' and isinstance(x.get('text'),str) for x in content):
-                raise ValueError('Text parts only')
-            content=''.join(x['text'] for x in content)
-        clean.append(dict(role=item.get('role'),content=content))
-    return engine.prepare('lfm',[dict(messages=clean)],1,None)[0]['messages']
+def advise(text,routes):
+    """Only classify. Clients retain responsibility for tools, permissions and evidence."""
+    from apps.phoenix_terminal import decision,transport
+    query=decision.query(text,routes)
+    started=time.perf_counter()
+    result=transport.exchange("d1",dict(query=query),threading.Event(),lambda _:None)
+    if not result.get("success"):
+        raise RuntimeError("Shared D1 unavailable")
+    data=result["data"]
+    answer=data["answers"]["route"]
+    if answer["choice"] not in routes:
+        raise RuntimeError("Unexpected routing choice")
+    return dict(route=answer["choice"],source=data["source"],device=data["device"],
+                elapsed_ms=round(1000*(time.perf_counter()-started),2))
 
 
 def stamp():
@@ -107,6 +108,8 @@ class Handler(BaseHTTPRequestHandler):
     def route(self,path,req):
         s=self.server
         chat=s.chat
+        if path=='/phoenix/route':
+            return self.send_json(advise(req['text'],req['routes']))
         if s.raw:
             if path=='/tokenize':
                 return self.send_json(dict(tokens=chat.tokenizer.encode(req['content'],add_special_tokens=req.get('add_special',False)).ids))
@@ -195,6 +198,12 @@ class Handler(BaseHTTPRequestHandler):
                 sent.append(part)
                 emit(packet(part))
         callback=chunk if stream and not stops else None
+        phoenix=req.get('phoenix')
+        routing=None
+        if isinstance(phoenix,dict) and 'routes' in phoenix:
+            if plain or native or messages[-1]['role']!='user':
+                raise ValueError('Routing requires a user message')
+            routing=advise(messages[-1]['content'],phoenix.pop('routes'))
         with s.lock:
             start=time.perf_counter_ns()
             if s.raw and (native or plain):
@@ -239,6 +248,7 @@ class Handler(BaseHTTPRequestHandler):
         out['phoenix']=dict(device=result['device'],flow=result['flow'],breath=result['breath'],decode_tokens_per_s=rate,
                             time_to_first_token_s=ms/1000,cache_read_tokens=result['cache_read_tokens'],
                             generated_ids=result['generated_ids'] if reason!='word' else [])
+        if routing is not None: out['phoenix']['routing']=routing
         if stream:
             emit(out)
             if not native and not ollama: emit(None)

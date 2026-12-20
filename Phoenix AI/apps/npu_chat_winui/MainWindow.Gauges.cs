@@ -63,7 +63,11 @@ public sealed partial class MainWindow
             Update(LocalBackend.Cpu, "CPU", sample.Cpu);
             Update(LocalBackend.Npu, "NPU", sample.Accelerators.GetValueOrDefault(DeviceMonitor.NpuKey));
             Update(LocalBackend.Integrated, "iGPU", GpuReading(LocalBackend.Integrated));
-            Update(LocalBackend.Discrete, "dGPU", GpuReading(LocalBackend.Discrete));
+            var discrete = GpuReading(LocalBackend.Discrete);
+            Update(LocalBackend.Discrete, "dGPU", discrete);
+            if (decisionRouter is not null && discrete is { MemoryCapacity: > 0, MemoryUsed: >= 0 } &&
+                discrete.MemoryCapacity - discrete.MemoryUsed < (384L << 20))
+                RetireDecisionRouter();
 
             DeviceReading? GpuReading(LocalBackend backend) => GpuFor(backend) is { } gpu
                 ? sample.Accelerators.GetValueOrDefault(DeviceMonitor.AdapterKey(gpu.Name)) : null;

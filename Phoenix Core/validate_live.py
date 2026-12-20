@@ -5,7 +5,7 @@ import engine as e
 from validate import idle
 from stage import stage
 
-models=Path('D:/Dev/BionicData/models/LiquidAI')
+models=Path(os.environ.get('BIONIC_MODELS',Path.home()/'.lmstudio/models/LiquidAI'))
 q4=models/'LFM2.5-230M-GGUF/LFM2.5-230M-Q4_K_M.gguf'
 qad=models/'LFM3-1.7B-GGUF/LFM3-1.7B-QAD-Q4_0.gguf'
 cases=[t for t in e.read(e.E/'188_adaptive/data-20261217-165507/188-1.json') if t['case']=='bakery'][:2]
@@ -50,8 +50,8 @@ def winui(dest):
     return [r['flow'] for r in rows]
 
 
-def bionic(dest):
-    pack=stage()
+def bionic(dest,pack=None):
+    if pack is None:pack=stage()
     with socket.socket() as s:
         s.bind(('127.0.0.1',0))
         port=s.getsockname()[1]

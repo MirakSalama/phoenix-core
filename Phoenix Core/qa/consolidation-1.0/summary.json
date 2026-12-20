@@ -1,0 +1,146 @@
+{
+  "platform": "Ryzen 5 8645HS, Windows, AMD XDNA 1",
+  "version": "1.0.0",
+  "groups": {
+    "standalone": {
+      "ok": true,
+      "models": [
+        "lfm",
+        "lfm3"
+      ],
+      "calls": 4
+    },
+    "bionic": {
+      "ok": true,
+      "models": [
+        "lfm3"
+      ],
+      "calls": 3
+    },
+    "api-lfm3": {
+      "ok": true,
+      "models": [
+        "lfm3"
+      ],
+      "calls": 13
+    },
+    "api-230m": {
+      "ok": true,
+      "models": [
+        "lfm"
+      ],
+      "calls": 6
+    },
+    "api-350m": {
+      "ok": true,
+      "models": [
+        "lfm350"
+      ],
+      "calls": 6
+    },
+    "api-gemma4": {
+      "ok": true,
+      "models": [
+        "gemma"
+      ],
+      "calls": 6
+    },
+    "terminal": {
+      "ok": true,
+      "models": [
+        "lfm",
+        "lfm3"
+      ],
+      "calls": 6
+    },
+    "llama": {
+      "ok": true,
+      "models": [
+        "lfm3"
+      ],
+      "calls": 2
+    },
+    "opencode": {
+      "ok": true,
+      "models": [
+        "lfm3"
+      ],
+      "calls": 2
+    },
+    "installed-bionic": {
+      "ok": true,
+      "models": [
+        "lfm3"
+      ],
+      "calls": 3
+    },
+    "desktop-lfm3": {
+      "ok": true,
+      "models": [
+        "lfm3"
+      ],
+      "calls": 2
+    },
+    "desktop-230m": {
+      "ok": true,
+      "models": [
+        "lfm"
+      ],
+      "calls": 1
+    },
+    "desktop-350m": {
+      "ok": true,
+      "models": [
+        "lfm350"
+      ],
+      "calls": 1
+    },
+    "desktop-gemma4": {
+      "ok": true,
+      "models": [
+        "gemma"
+      ],
+      "calls": 1
+    },
+    "gguf": {
+      "ok": true,
+      "models": [
+        "lfm"
+      ],
+      "calls": 2
+    },
+    "packaged": {
+      "ok": true,
+      "models": [
+        "lfm3"
+      ],
+      "calls": 2
+    }
+  },
+  "bionic_desktop": {
+    "answers": [
+      {
+        "text": "East entrance",
+        "finish": "stop",
+        "match": true,
+        "mode": "performance",
+        "tiles": 20
+      },
+      {
+        "text": "Karim",
+        "finish": "stop",
+        "match": true,
+        "mode": "performance",
+        "tiles": 20
+      }
+    ],
+    "parents": [
+      "python.exe",
+      "python.exe",
+      "llama-server.exe",
+      "Bionic.exe"
+    ],
+    "follow_up_reused_tokens": 184,
+    "restored": true
+  }
+}

@@ -1,10 +1,16 @@
-# Phoenix Core 1.0 · Phase 6 development preview
+# Phoenix Core 1.0 · Local production consolidation
 
-Phoenix Intelligence adds pre-dispatch context forecasts, bounded worker handoffs and evidence-based autonomy to the text preview. See qa/PHASE6.md for the architecture, limits, review gate and live checks. Guided mode remains the default. Use the sibling npu-openai/start.ps1 with -Model auto for a local listener and Start Core Terminal.cmd for the terminal. The WinUI preview owns a separate worker, so use one NPU owner at a time.
+Phoenix Intelligence adds pre-dispatch context forecasts, bounded worker handoffs and evidence-based autonomy to text chat. See qa/PHASE6.md for the architecture, limits, review gate and live checks. Guided mode remains the default. Use the sibling npu-openai/start.ps1 with -Model auto for a local listener and Start Core Terminal.cmd for the terminal. Use one NPU owner at a time.
 
-Run from this directory on the Ryzen 5 8645HS development laptop with system Python 3.12, Pillow, NumPy, ONNX, AMD XRT and the existing Phoenix portable Python. Keep the portable model links, packaged programs and experiment directories in place. No installation, download, background server or runtime replacement is required.
+Run from this directory on the Ryzen 5 8645HS development laptop with system Python 3.12, Pillow, NumPy, ONNX, AMD XRT and the existing Phoenix portable Python. Keep the portable model links, packaged programs and experiment directories in place. The source snapshot omits model files, binaries and the local installation.
 
 The same Session and CLI now cover LFM 2.5 230M and 350M, LFM3 1.7B, Gemma 4 E2B text, YOLOv8, packed luma denoising and LFM2-VL 450M. Only verified exports and fixed paths are supported. All model arithmetic runs on the NPU in Performance mode. The host selects programs, tokenizes, resizes and packs input, transfers data, prepares constants, decodes output and checks results. There is no alternate inference provider.
+
+## Experiment 218 routing
+
+Phoenix AI and the guided Core terminal use the CPU to handle clear source choices. Ambiguous requests go to D1 Omni 600M on RTX Vulkan. This optional decision step runs separately from answer generation on the NPU. The desktop keeps its decision-router setting. To disable D1 in the Core terminal, set PHOENIX_CORE_D1 to 0 before starting it. The terminal can flag a need for live sources but has no automatic browsing permission.
+
+Plain API requests keep their existing behavior. Clients that need source selection can POST to /phoenix/route with text and routes, or include phoenix.routes in a chat request for a routing report in phoenix.routing. Use local plus any available sources from web, page, documents and memory. Call the separate route endpoint before retrieving evidence. A chat request with routes still generates a local answer. Existing listener access controls apply. See qa/218-integration/README.md for validation.
 
 ## Model admission and calibration
 
@@ -18,15 +24,15 @@ For another local BF16 checkpoint with the exact LFM2.5 230M tensor names, shape
 
 On first use of an imported 230M file, Flow replays only its reference, alternating the order of native batched and scalar prompt processing across five pairs. Every output must match exactly. The scalar path must win every pair and save at least 5% median time to first token with a margin above three median absolute deviations. Otherwise Core keeps native batching. Flow caches the paired timings by checkpoint, reference, device, driver, sources and program bindings. A matching profile skips the comparison on reopening. Profile reuse does not eliminate weight conversion on process restart. Keep a Session open to avoid reloading. Original adapters continue using their saved width decisions. No search over new kernels or tile layouts occurs.
 
-## Live preview
+## Running the consolidated engine
 
-Use Start Phoenix Core Preview.cmd from this folder. The separate WinUI build defaults to LFM3 and shares app settings and model storage. PHOENIX_CORE_HOME opts that process into Core for standard text chat on LFM 230M, LFM 350M, LFM3 and Gemma 4 E2B. Leave thinking and tools off. The preview's manual chat selection is restricted to the NPU. Close the session normally to release the worker and restore power.
+The regular portable Phoenix AI app and its terminal use Phoenix Core for supported NPU text chat when the App directory contains the phoenix-core-1.0 marker. Keep the sibling Phoenix Core workspace and portable runtime in their current relative locations. The terminal starts a local worker on demand. Setting PHOENIX_CORE_PORT selects an existing gateway instead. The separate preview launcher sets PHOENIX_CORE_HOME explicitly and restricts manual selection to the NPU. The regular app retains explicit CPU and GPU choices.
 
-The sibling npu-openai launcher uses gateway.py. One resident Core session serves local OpenAI, Ollama and LM Studio v0 text requests. LFM3 also supports llama-server token and completion requests. The desktop worker and the staged Bionic pack use the same client and Flow implementation. Only clients of one listener share a resident worker. Run the listener, desktop preview and Bionic as alternatives, one at a time. See qa/PHASE51.md for evidence and limits.
+The shared client normalizes text messages and caps each chat request at half the model context. Match the full transcript, including system messages, model, reply budget and stop rules for reproducible results. Auto greeting selection no longer depends on which model is warm. The guided terminal adds context and requests a short response. The desktop can request continuations.
 
-The development Bionic pack is staged under dev by stage.py. The local llama-server launcher uses the verified LFM3 QAD file and reaches the same Core session through bridge.py. The pack is workspace-dependent and intentionally excludes the alternative inference executable. It inherits vendor metadata from the existing server pack. The Bionic desktop extension manager has not been tested. No installed pack or default was replaced. Abrupt process termination can bypass cleanup. The live test owns an outer power lease so even server termination restores the previous mode.
+The sibling npu-openai launcher serves OpenAI, Ollama and LM Studio compatible text requests. LFM3 also supports llama-server token and completion requests. Only clients of one listener share its resident worker. Close the desktop NPU session before using an independent listener, standalone terminal or Bionic pack.
 
-See qa/LIVE.md for build and replay instructions.
+The workspace-dependent Bionic pack Phoenix Core 1.0 · LFM3 NPU was tested alongside the older packs on the development machine. It supports the verified LFM3 QAD file only. It maps this file to native INT8 weights and excludes the older hybrid fallback. Existing Bionic selection remains unchanged. The server was tested directly. See qa/consolidation-1.0/RESULTS.md for validation and rollback.
 
 ## Use
 

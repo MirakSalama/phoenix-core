@@ -6,10 +6,34 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'Phoenix AI/apps/phoen
 from core_service import TaskBudget
 from coding import dispositions,_team_notes
 from models import Models
+import decision
 from terminal_screen import TerminalScreen
 
 
 class Phase6(unittest.TestCase):
+    def test_routing_boundaries(self):
+        for text,options,expected in [
+            ('Search the web for updates',['local'],'local'),
+            ('Keep it private, search the web for updates',['local','web'],'local'),
+            ('Review the attached PDF',['local','documents','web'],'documents'),
+            ('What is my favorite color?',['local','memory'],'memory')]:
+            result=decision.decide(decision.query(text,options),lambda _: self.fail('Unnecessary D1 request'))
+            self.assertEqual(result['answers']['route'],dict(choice=expected))
+        for options in (['web'],['local','shell'],None):
+            with self.assertRaises(ValueError):decision.query('Hi',options)
+
+    def test_routing_confidence_and_passthrough(self):
+        req=decision.query('Name a city in Italy',['local','web'])
+        def guess(choice,confidence):
+            return lambda _:dict(answers=dict(route=dict(choice=choice,confidence=confidence)),device='test')
+        self.assertEqual(decision.decide(req,guess('web',.69))['answers']['route']['choice'],'local')
+        for choice,score in [('memory',.9),('web',float('nan')),('web',True)]:
+            with self.assertRaises(ValueError):decision.decide(req,guess(choice,score))
+        req['questions']['route']['criteria']['skill_1']='Existing skill'
+        self.assertIs(decision.decide(req,lambda q:q),req)
+        work=dict(state='check',questions=dict(work={},workers={}))
+        self.assertIs(decision.decide(work,lambda q:q),work)
+
     def setUp(self):
         tmp=tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

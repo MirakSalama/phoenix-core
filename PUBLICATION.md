@@ -1,6 +1,6 @@
 # Publication notes
 
-This is the Phase 6 development source snapshot. Its offline policy tests and report can run independently of the AMD driver. The release workflow does not package model weights, installers, device binaries or a complete copy of any other application.
+This is the Phoenix Core 1.0 source snapshot. The Phase 6 measurements remain available as historical evidence. Its offline policy tests and report can run independently of the AMD driver. The release workflow does not package model weights, installers, device binaries or a complete copy of any other application.
 
 ## Reproducing results
 

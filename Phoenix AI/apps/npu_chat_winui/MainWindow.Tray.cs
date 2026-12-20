@@ -27,6 +27,7 @@ public sealed partial class MainWindow
             return;
         }
         lanTray = tray;
+        _ = ReleaseTrayRouterAsync();
         resumeDeviceMonitor = monitorTimer.IsEnabled;
         monitorTimer.Stop();
         workerPulse.Stop();
@@ -73,6 +74,8 @@ public sealed partial class MainWindow
         if (AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized } presenter)
             presenter.Restore();
         RemoveLanTray();
+        ++trayGeneration;
+        RefreshDecisionResidency();
         if (resumeDeviceMonitor && BioMonitorVisible) monitorTimer.Start();
         if (phase == Phase.WarmingModel)
         {

@@ -13,7 +13,7 @@ from contextlib import contextmanager
 from coding import project_root, run_repair
 from models import Models
 from sessions import Sessions
-from transport import app_path, receive, send, state_dir
+from transport import app_path, receive, send, state_dir, host_name, installed_core
 
 
 def chat_input(text):
@@ -25,7 +25,7 @@ def chat_input(text):
 @contextmanager
 def instance_lock(folder):
     import msvcrt
-    with (folder / "host.lock").open("a+b") as f:
+    with (folder / (host_name() + ".lock")).open("a+b") as f:
         if f.tell() == 0:
             f.write(b"0")
             f.flush()
@@ -54,10 +54,15 @@ class Engine(socketserver.ThreadingTCPServer):
         if port := os.getenv("PHOENIX_CORE_PORT"):
             from core_service import CoreService
             self.core = CoreService(port)
+        elif installed_core():
+            from core_service import CoreService
+            self.core = CoreService(local=self.models)
         self.work = threading.Lock()
         self.guard = threading.Lock()
         self.clients = 0
         self.desktops = 0
+        self.router_leases = 0
+        self.warm_leases = 0
         self.active = set()
         self.stop = threading.Event()
         self.last_use = time.monotonic()
@@ -99,12 +104,37 @@ class Connection(socketserver.StreamRequestHandler):
             return dict(pid=os.getpid(), running=True, active=len(engine.active), desktop_clients=engine.desktops,
                         **(engine.core.status() if engine.core else {}),
                         gatekeeper_pid=getattr(engine.models.bridge.process, "pid", None),
-                        router_pid=getattr(engine.models.router, "pid", None))
+                        router_leases=engine.router_leases, router_warm=bool(engine.warm_leases and engine.models.router),
+                        router_pid=getattr(engine.models.router, "pid", None),
+                        router_server_pid=getattr(engine.models.router, "server_pid", None),
+                        router_device=getattr(engine.models.router, "device", None),
+                        router_placement=getattr(engine.models.router, "placement", None))
+        if op == "d1_hold":
+            # The socket keeps the on-demand host alive without polling. Acknowledge
+            # before loading so CPU-only rules can run while Vulkan initializes.
+            with engine.guard:
+                engine.router_leases += 1
+            try:
+                send(self.connection, {"type": "d1_accepted"})
+                engine.models.warm_router()
+                with engine.guard:
+                    engine.warm_leases += 1
+                try:
+                    self.rfile.read(1)
+                finally:
+                    with engine.guard:
+                        engine.warm_leases -= 1
+            finally:
+                with engine.guard:
+                    engine.router_leases -= 1
+                    if not engine.router_leases:
+                        engine.models.release_router()  # Never interrupt an active decision.
+            return {}
         if op == "d1_release":
             return {"released": engine.models.release_router()}
         if op == "stop":
             with engine.guard:
-                if engine.desktops:
+                if engine.desktops or engine.router_leases:
                     raise ValueError("Close the connected Phoenix desktop before stopping the shared host.")
                 for event in engine.active:
                     event.set()
@@ -244,7 +274,7 @@ def serve(on_demand=False):
         if not owner:
             return 0
         with Engine(folder) as engine:
-            locator = folder / "host.json"
+            locator = folder / (host_name() + ".json")
             temp = locator.with_suffix(".new")
             temp.write_text(json.dumps(dict(port=engine.server_address[1], key=engine.key)), encoding="utf8")
             temp.replace(locator)
@@ -264,6 +294,7 @@ def serve(on_demand=False):
                 end = time.monotonic() + 8
                 while engine.active and time.monotonic() < end:
                     time.sleep(.05)
+                if engine.core: engine.core.close()
                 engine.models.close()
                 locator.unlink(missing_ok=True)
     return 0

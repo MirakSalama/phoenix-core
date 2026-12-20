@@ -67,6 +67,18 @@ internal sealed class LocalEngine
     }
 
     internal static bool CorePreview => !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("PHOENIX_CORE_HOME"));
+    internal static string? CoreHome
+    {
+        get
+        {
+            if (CorePreview) return Environment.GetEnvironmentVariable("PHOENIX_CORE_HOME");
+            string app = AppContext.BaseDirectory;
+            if (!File.Exists(Path.Combine(app, "phoenix-core-1.0")) ||
+                Environment.GetEnvironmentVariable("PHOENIX_CORE_DISABLE") == "1") return null;
+            return Path.GetFullPath(Path.Combine(app, "..", "..", "..", "..", "Phoenix Core"));
+        }
+    }
+    internal static bool CoreEnabled => CoreHome is not null;
     internal bool UsesCore { get; }
 
     internal static string FindProject()
@@ -130,7 +142,7 @@ internal sealed class LocalEngine
             LocalModel.Gemma => "gemma4_npu_chat.py",
             _ => "lfm_iron_chat.py"
         });
-        string? coreHome = Environment.GetEnvironmentVariable("PHOENIX_CORE_HOME");
+        string? coreHome = CoreHome;
         if (!gguf && !voiceOnly && !string.IsNullOrWhiteSpace(coreHome))
         {
             string bridge = Path.Combine(coreHome, "winui.py");
@@ -312,7 +324,7 @@ internal sealed class LocalEngine
 
     internal static bool IsVerified(string project, LocalModel model)
     {
-        if (CorePreview && model == LocalModel.Lfm230)
+        if (CoreEnabled && model == LocalModel.Lfm230)
             return HasNpuRuntime && ModelLibrary.HasFile(WeightPath(project, model, LocalBackend.Npu));
         if (FusedScript(project, model, Environment.GetEnvironmentVariable("NPU_CHAT_PYTHON")) is not null)
             return true;

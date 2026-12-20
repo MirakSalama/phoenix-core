@@ -27,3 +27,7 @@ Phoenix AI/dist/*/App/runtime/
 Phoenix AI/dist/*/App/cache/
 **/test-home/
 **/private/
+
+Phoenix Core/qa/core-parity/20*/
+Phoenix Core/qa/consolidation-1.0/bionic-*/
+Phoenix Core/qa/consolidation-1.0/profiles/

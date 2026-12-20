@@ -86,6 +86,8 @@ public sealed partial class MainWindow
     {
         if (message == DestroyMessage)
             RemoveWindowSubclass(hwnd, resizeSubclass!, id);
+        if (message == 0x0218 && wParam == 0x000A) // WM_POWERBROADCAST / PBT_APMPOWERSTATUSCHANGE
+            DispatcherQueue.TryEnqueue(RefreshDecisionResidency);
         if (HandleTrayMessage(message, wParam, lParam)) return 0;
         if (compact || message != GetMinMaxInfoMessage)
             return DefSubclassProc(hwnd, message, wParam, lParam);

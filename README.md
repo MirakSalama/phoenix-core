@@ -1,14 +1,20 @@
-# Phoenix Core
+# Phoenix Core 1.0
 
 **Local text and vision inference on first-generation AMD Ryzen AI NPUs.** Phoenix Core is a Windows development runtime for XDNA 1. Phoenix Flow picks a validated execution plan for each workload. Phoenix Breath checks whether the request and its answer will fit before the NPU begins processing the prompt.
 
 [Personal website](https://miraksalama.github.io/) · [Project page](https://miraksalama.github.io/phoenix-core/) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/) · [Phase 6 results](Phoenix%20Core/qa/PHASE6.md) · [Research archive](https://github.com/MirakSalama/xdna-first-gen-is-alive)
 
+## One conversation across Phoenix AI and Bionic
+
+The same LFM3 1.7B model answered a scheduling question and a follow-up identically in the compiled Phoenix AI engine and Bionic’s desktop service. The second turn reused 184 tokens. [Read the validation record](Phoenix%20Core/qa/consolidation-1.0/RESULTS.md).
+
+Version 1.0 publishes the shared text adapter, standalone terminal, desktop integration and local API. The [Bionic pack](https://github.com/MirakSalama/phoenix-xdna1-runtime/tree/main/lfm3-int8) targets one verified checkpoint. This is a source release. Running it on hardware requires the matching models, device programs and local runtime dependencies.
+
 ## What happens when you ask a question?
 
-A cold greeting can run on LFM 2.5 230M using eight tiles. A substantive question moves to LFM3 1.7B on twenty tiles. Follow-ups reuse the resident LFM3 worker. In the [terminal check](Phoenix%20Core/terminal6.py), the host handled a correction, held an oversized prompt, and answered the next question without reloading LFM3.
+A greeting can run on LFM 2.5 230M using eight tiles. A substantive question moves to LFM3 1.7B on twenty tiles. Follow-ups reuse the resident LFM3 worker. In the [terminal check](Phoenix%20Core/terminal6.py), the host handled a correction, held an oversized prompt, and answered the next question without reloading LFM3.
 
-The CPU handles scheduling, tokenization, I/O and verification. The validated paths run model arithmetic on the NPU. An optional CPU-based D1 adviser is disabled in the NPU-only terminal launcher. Unsupported models and operations are rejected.
+The CPU handles scheduling, tokenization, I/O and verification. The validated paths run model arithmetic on the NPU. The CPU handles straightforward routing. The optional D1 adviser uses RTX Vulkan for ambiguous requests in the tested configuration. Unsupported models and operations are rejected.
 
 ## Where did the time go?
 
@@ -34,7 +40,7 @@ This is a **source preview**. A clone alone cannot run hardware inference. The l
 
 - [Core and Flow](Phoenix%20Core/) own resident model sessions, scheduling, input validation and XRT partition checks. Text adapters cover LFM 2.5 230M and 350M, LFM3 1.7B and Gemma 4 E2B. Separate vision paths cover YOLOv8, LFM2-VL 450M and luma denoising.
 - [Phoenix Intelligence](Phoenix%20Core/intelligence.py) deduplicates explicitly sourced evidence and checks the token budget. Guided is the default. Assisted and independent modes require reviewed evidence. No policy can grant new permissions.
-- [Local API](npu-openai/README.md) serves text on loopback. The development tests used the OpenAI and Ollama SDKs, OpenCode, llama.cpp in client mode, an LM Studio REST format and a Bionic development launcher. There is no general GGML device backend here.
+- [Local API](npu-openai/README.md) serves text on loopback. The development tests used the OpenAI and Ollama SDKs, OpenCode, llama.cpp in client mode, an LM Studio REST format and the Bionic desktop service. There is no general GGML device backend here.
 - [Terminal](Phoenix%20AI/apps/phoenix_terminal/) and [WinUI](Phoenix%20AI/apps/npu_chat_winui/) contain the client changes. [Device work](Phoenix%20AI/experiments/) includes the relevant calibration code, kernel sources and selected fixtures. The host owns test execution and edit approval. Run repairs only in a trusted project.
 
 ## Repository scope

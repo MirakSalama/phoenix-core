@@ -1,9 +1,4 @@
 using System.Diagnostics;
-using System.Net;
-using System.Net.Http.Headers;
-using System.Net.Http.Json;
-using System.Net.Sockets;
-using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace NpuChat;
@@ -17,8 +12,7 @@ internal sealed class DecisionRouter : IDisposable
     private const string Checkpoint = "d1-omni-600M-Q8_0.gguf";
     private enum TeamSize { One = 1, Two, Three, Four }
     private readonly string project;
-    private Process? worker;
-    private HttpClient? client;
+    private readonly SharedTerminalRouter proxy = new();
     private CancellationTokenSource? sharedQueries;
 
     internal DecisionRouter(string project) => this.project = project;
@@ -26,7 +20,29 @@ internal sealed class DecisionRouter : IDisposable
     private static string Model(string project) => Path.Combine(PortableRuntime.ModelRoot(project), "d1-omni-600m", Checkpoint);
     private static string Server(string project) => Path.Combine(project, "cache", "llama-vulkan", "llama-server.exe");
 
-    internal static bool IsInstalled(string project) => File.Exists(Model(project)) && File.Exists(Server(project));
+    internal static bool IsInstalled(string project) => File.Exists(Model(project)) && File.Exists(Server(project)) && SharedTerminalRouter.Installed(project);
+
+    private Task? preload;
+    internal bool PreloadRequested => preload is not null;
+
+    internal static bool ShouldPreload(bool enabled, bool pluggedIn, bool hidden, long availableMiB, int freeVramMiB)
+        => enabled && pluggedIn && !hidden && availableMiB >= 1536 && freeVramMiB >= 768;
+
+    internal Task PreloadAsync(CancellationToken closing)
+    {
+        if (preload is not null) return preload;
+        sharedQueries ??= new();
+        var lifetime = sharedQueries.Token;
+        return preload = Task.Run(async () =>
+        {
+            using var deadline = CancellationTokenSource.CreateLinkedTokenSource(closing, lifetime);
+            deadline.CancelAfter(TimeSpan.FromSeconds(15));
+            string ack = await proxy.RunAsync(project, """{"preload":true}""", deadline.Token);
+            using var result = JsonDocument.Parse(ack);
+            if (!result.RootElement.TryGetProperty("accepted", out var accepted) || !accepted.GetBoolean())
+                throw new InvalidOperationException("D1 preload was declined.");
+        }, lifetime);
+    }
 
     internal async Task<ToolDecision> ChooseAsync(string text, bool canSearch, bool hasPublisher, bool canReadPage,
         bool hasDocuments, bool hasMemory, IReadOnlyList<LocalSkill> skills, CancellationToken cancellation,
@@ -68,19 +84,24 @@ internal sealed class DecisionRouter : IDisposable
         using var json = await QueryAsync(query, TimeSpan.FromSeconds(8), cancellation);
         var answer = json.RootElement.GetProperty("answers").GetProperty("route");
         string? choice = answer.GetProperty("choice").GetString();
-        double confidence = answer.GetProperty("confidence").GetDouble();
+        string source = json.RootElement.TryGetProperty("source", out var origin) ? origin.GetString() ?? "d1" : "d1";
+        bool fromModel = source == "d1";
+        if (!fromModel && source != "rule" && !(source == "deferred-local" && choice == "local"))
+            throw new JsonException("Invalid decision source.");
+        double confidence = fromModel ? answer.GetProperty("confidence").GetDouble() : 0;
         string label = choice is not null && options.ContainsKey(choice) ? choice : "unknown";
-        DiagnosticLog.Write("d1-router", $"Choice {label}; confidence={confidence:F3}; web eligible={canSearch}; {elapsed.ElapsedMilliseconds} ms");
-        return label switch
+        DiagnosticLog.Write("d1-router", $"Choice {label} via {source}; web eligible={canSearch}; {elapsed.ElapsedMilliseconds} ms");
+        ToolDecision selected = label switch
         {
-            "local" when confidence >= 0.75 => new(DecisionRoute.Local),
-            "web" when confidence >= 0.70 => new(hasPublisher ? DecisionRoute.Publisher : DecisionRoute.Web),
-            "page" when confidence >= 0.75 => new(DecisionRoute.Page),
-            "documents" when confidence >= 0.78 => new(DecisionRoute.Documents),
-            "memory" when confidence >= 0.78 => new(DecisionRoute.Memory),
-            _ when confidence >= 0.72 && byOption.TryGetValue(label, out var skill) => new(DecisionRoute.Skill, skill),
+            "local" when confidence >= 0.75 || !fromModel => new(DecisionRoute.Local),
+            "web" when confidence >= 0.70 || !fromModel => new(hasPublisher ? DecisionRoute.Publisher : DecisionRoute.Web),
+            "page" when confidence >= 0.75 || !fromModel => new(DecisionRoute.Page),
+            "documents" when confidence >= 0.78 || !fromModel => new(DecisionRoute.Documents),
+            "memory" when confidence >= 0.78 || !fromModel => new(DecisionRoute.Memory),
+            _ when fromModel && confidence >= 0.72 && byOption.TryGetValue(label, out var skill) => new(DecisionRoute.Skill, skill),
             _ => new()
         };
+        return selected with { FromModel = fromModel };
     }
 
     internal async Task<(WorkIntent? Intent, ReplySize? Size, RequestReadiness? Readiness, int? Workers)> ClassifyWorkAsync(
@@ -154,112 +175,23 @@ internal sealed class DecisionRouter : IDisposable
 
     private async Task<JsonDocument> QueryAsync<T>(T query, TimeSpan queryLimit, CancellationToken cancellation)
     {
-        if (SharedTerminalRouter.Installed(project))
-        {
-            sharedQueries ??= new();
-            using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellation, sharedQueries.Token);
-            deadline.CancelAfter(TimeSpan.FromSeconds(15) + queryLimit);
-            string response = await SharedTerminalRouter.RunAsync(project, JsonSerializer.Serialize(query), deadline.Token);
-            return JsonDocument.Parse(response);
-        }
-        using var startup = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
-        startup.CancelAfter(TimeSpan.FromSeconds(15));
-        var connection = await StartAsync(startup.Token);
-        using var queryDeadline = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
-        queryDeadline.CancelAfter(queryLimit);
-        using var reply = await connection.PostAsJsonAsync("v1/systemone", query, queryDeadline.Token);
-        reply.EnsureSuccessStatusCode();
-        return await reply.Content.ReadFromJsonAsync<JsonDocument>(cancellationToken: queryDeadline.Token)
-            ?? throw new JsonException("Empty decision response.");
-    }
-
-    private async Task<HttpClient> StartAsync(CancellationToken token)
-    {
-        if (worker is { HasExited: false } && client is not null) return client;
-        Dispose();
-        if (!IsInstalled(project)) throw new FileNotFoundException("The d1-omni-600M router is missing.");
-
-        int port;
-        using (var listener = new TcpListener(IPAddress.Loopback, 0))
-        {
-            listener.Start();
-            port = ((IPEndPoint)listener.LocalEndpoint).Port;
-        }
-        string key = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
-        var start = new ProcessStartInfo(Server(project))
-        {
-            WorkingDirectory = project, UseShellExecute = false, CreateNoWindow = true
-        };
-        foreach (string argument in new[]
-        {
-            "-m", Model(project), "--device", "none", "-ngl", "0", "--fit", "off",
-            "-c", "4096", "-b", "4096", "-ub", "4096", "-np", "1",
-            "--host", "127.0.0.1", "--port", port.ToString(System.Globalization.CultureInfo.InvariantCulture),
-            "--api-key", key, "--offline", "--no-ui", "--log-disable"
-        })
-            start.ArgumentList.Add(argument);
-        var process = Process.Start(start) ?? throw new InvalidOperationException("Could not start the d1 router.");
-        worker = process;
-        DiagnosticLog.Write("d1-router", $"Started CPU worker PID {process.Id}");
-        var connection = new HttpClient(new HttpClientHandler { UseProxy = false, AllowAutoRedirect = false })
-        {
-            BaseAddress = new Uri($"http://127.0.0.1:{port}/")
-        };
-        client = connection;
-        connection.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", key);
-        while (true)
-        {
-            token.ThrowIfCancellationRequested();
-            if (process.HasExited)
-                throw new InvalidOperationException($"The d1 router exited with code {process.ExitCode}.");
-            try
-            {
-                using var health = await connection.GetAsync("health", token);
-                if (health.IsSuccessStatusCode) return connection;
-            }
-            catch (HttpRequestException) { }
-            await Task.Delay(100, token);
-        }
-    }
-
-    private Process? Stop()
-    {
-        client?.Dispose();
-        client = null;
-        var process = worker;
-        worker = null;
-        if (process is null) return null;
-        try
-        {
-            if (!process.HasExited) process.Kill(entireProcessTree: true);
-        }
-        catch (Exception error) when (error is InvalidOperationException or System.ComponentModel.Win32Exception)
-        {
-            DiagnosticLog.Write("d1-router", $"Worker stop: {error.GetType().Name}");
-        }
-        return process;
+        sharedQueries ??= new();
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellation, sharedQueries.Token);
+        deadline.CancelAfter(TimeSpan.FromSeconds(15) + queryLimit);
+        string response = await proxy.RunAsync(project, JsonSerializer.Serialize(query), deadline.Token);
+        return JsonDocument.Parse(response);
     }
 
     internal async Task StopForMemoryAsync()
     {
-        if (sharedQueries is not null)
-        {
-            Dispose();
-            using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(2));
-            try { await SharedTerminalRouter.RunAsync(project, null, limit.Token); }
-            catch (Exception error) when (error is IOException or OperationCanceledException or
-                                          InvalidOperationException or System.ComponentModel.Win32Exception)
-            { DiagnosticLog.Write("memory", $"Shared D1 release unavailable: {error.GetType().Name}."); }
-            return;
-        }
-        using var process = Stop();
-        if (process is null) return;
-        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(2));
-        try { await process.WaitForExitAsync(timeout.Token); }
-        catch (OperationCanceledException) when (timeout.IsCancellationRequested)
-        { DiagnosticLog.Write("memory", "D1 did not exit within the memory cleanup window."); }
-        catch (Exception error) when (error is InvalidOperationException or System.ComponentModel.Win32Exception)
-        { DiagnosticLog.Write("memory", $"Could not observe D1 exit: {error.GetType().Name}."); }
+        if (sharedQueries is null) return;
+        Dispose();
+        using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(2));
+        using var release = new SharedTerminalRouter();
+        try { await release.RunAsync(project, null, limit.Token); }
+        catch (Exception error) when (error is IOException or OperationCanceledException or
+                                      InvalidOperationException or System.ComponentModel.Win32Exception)
+        { DiagnosticLog.Write("memory", $"Shared D1 release unavailable: {error.GetType().Name}."); }
     }
 
     public void Dispose()
@@ -267,6 +199,6 @@ internal sealed class DecisionRouter : IDisposable
         sharedQueries?.Cancel();
         sharedQueries?.Dispose();
         sharedQueries = null;
-        Stop()?.Dispose();
+        proxy.Dispose();
     }
 }

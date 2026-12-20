@@ -13,14 +13,16 @@ import secrets
 import socket
 import subprocess
 import sys
-from threading import RLock, Thread
+from threading import Event, RLock, Thread
 from time import monotonic, sleep
 
 if __package__:
+    from . import decision
     from .model_process import ProcessTree
     from .repair_workers import RepairTeam
     from .shared_bridge import SharedBridge
 else:
+    import decision
     from model_process import ProcessTree
     from repair_workers import RepairTeam
     from shared_bridge import SharedBridge
@@ -185,6 +187,18 @@ class Models:
         return self._complete(messages, cancel, emit, limit=limit, phase="chat")
 
     def systemone(self, query, cancel, emit):
+        _check(cancel)
+        return decision.decide(query,lambda payload:self._predict_d1(payload,cancel,emit))
+
+    def warm_router(self):
+        # Use the same lock and inference path as a real request. A user request
+        # that arrives first already warmed this worker.
+        with self.router_lock:
+            if self.router is None:
+                q = decision.query("Name a city in Italy", ["local", "web"])
+                self.systemone(q, Event(), lambda *a, **kw: None)
+
+    def _predict_d1(self, query, cancel, emit):
         with _take(self.router_lock, cancel):
             try:
                 if self.router is None:
@@ -192,11 +206,15 @@ class Models:
                     if not model.is_file():
                         raise FileNotFoundError("The local D1 router weights are missing.")
                     self.router = _Worker(self.app, self.models, "router", model)
-                    self.router.wait("ready", cancel, 40)
-                emit("model", role="router", model=D1, device="CPU", phase="route", status="started", pid=self.router.pid)
+                    ready=self.router.wait("ready", cancel, 40)
+                    self.router.device=ready['device']
+                    self.router.server_pid=ready['server_pid']
+                    self.router.placement=ready['placement']
+                fields=dict(role='router',model=D1,device=self.router.device,pid=self.router.server_pid)
+                emit("model", **fields, phase="route", status="started")
                 reply = self.router.request({"query": query}, cancel, 25)
-                emit("model", role="router", model=D1, device="CPU", status="completed", pid=self.router.pid)
-                return reply["result"]
+                emit("model", **fields, status="completed")
+                return dict(reply["result"],device=self.router.device,source='d1')
             except BaseException:
                 if self.router:
                     self.router.close()
@@ -217,7 +235,7 @@ class Models:
         except InterruptedError:
             raise
         except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
-            emit("model", role="router", model=D1, device="CPU", status="unavailable", detail=str(error))
+            emit("model", role="router", model=D1, device="RTX Vulkan", status="unavailable", detail=str(error))
         return {}
 
     @staticmethod
@@ -436,16 +454,29 @@ class Models:
 
 
 def _d1_worker(app, model):
-    # This is the same CPU placement and /v1/systemone contract as DecisionRouter.cs.
+    exe=app / "cache/llama-vulkan/llama-server.exe"
+    adapter,name=decision.vulkan_rtx(exe)
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
     key = secrets.token_hex(32)
-    args = [app / "cache/llama-vulkan/llama-server.exe", "-m", model, "--device", "none",
-            "-ngl", "0", "--fit", "off", "-c", "4096", "-b", "4096", "-ub", "4096", "-np", "1",
-            "--host", "127.0.0.1", "--port", str(port), "--api-key", key, "--offline", "--no-ui", "--log-disable"]
-    child = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=sys.stderr, stderr=sys.stderr,
+    args = [exe, "-m", model, "--device", adapter,
+            "-ngl", "99", "--fit", "off", "-c", "4096", "-b", "4096", "-ub", "4096", "-np", "1",
+            "--host", "127.0.0.1", "--port", str(port), "--api-key", key, "--offline", "--no-ui", "--verbosity", "4"]
+    child = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    # Retain placement only. Never log prompts, keys, or inference server output.
+    placement={}
+    loaded=Event()
+    def inspect_placement():
+        for raw in child.stdout:
+            line=raw.decode('utf8','replace')
+            if match:=re.search(r'offloaded (\d+)/(\d+) layers to GPU',line):
+                if match[1]==match[2] and int(match[1]):placement['layers']=int(match[1])
+            if match:=re.search(adapter+r' model buffer size\s*=\s*([\d.]+) MiB',line):
+                placement['mib']=float(match[1])
+            if placement.get("layers") and placement.get("mib"):loaded.set()
+    Thread(target=inspect_placement,daemon=True).start()
 
     def request(path, data=None, timeout=18):
         connection = HTTPConnection("127.0.0.1", port, timeout=timeout)
@@ -473,7 +504,10 @@ def _d1_worker(app, model):
             except (OSError, HTTPException, RuntimeError):
                 pass
             sleep(.12)
-        print('{"kind":"ready"}', flush=True)
+        if not loaded.wait(1):
+            raise RuntimeError('D1 full RTX offload could not be verified.')
+        print(json.dumps(dict(kind='ready',device=f'{name.strip()} / {adapter}',
+                              server_pid=child.pid,placement=placement)),flush=True)
         for line in sys.stdin:
             job = json.loads(line)
             if job.get("kind") == "shutdown":
@@ -502,6 +536,15 @@ def _worker_main():
         except (OSError, ValueError, subprocess.SubprocessError):
             devices = []
         print(json.dumps(dict(kind="resources", host_mib=host_budget(False), devices=devices)), flush=True)
+    elif mode == "core":
+        from transport import installed_core
+        home = installed_core()
+        if not home or not (home / "winui.py").is_file():
+            raise RuntimeError("Phoenix Core binding is unavailable.")
+        script = home / "winui.py"
+        sys.path.insert(0, str(home))
+        sys.argv = [str(script), "auto"]
+        runpy.run_path(str(script), run_name="__main__")
     elif mode == "vulkan":
         script = app / "experiments/llama_vulkan_chat.py"
         sys.path.insert(0, str(script.parent))

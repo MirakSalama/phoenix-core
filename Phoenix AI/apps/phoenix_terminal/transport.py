@@ -18,6 +18,13 @@ def app_path():
     return here / "dist" / "Phoenix-AI-Portable-win-x64" / "App"
 
 
+def installed_core():
+    app = app_path()
+    if os.getenv("PHOENIX_CORE_DISABLE") == "1" or not (app / "phoenix-core-1.0").is_file():
+        return None
+    return app.parents[3] / "Phoenix Core"
+
+
 def state_dir():
     # Independent installs may contain different runtime/model versions.
     ident = hashlib.sha256(os.path.normcase(str(app_path())).encode()).hexdigest()[:16]
@@ -28,6 +35,10 @@ def state_dir():
     path = Path(base) / ident
     path.mkdir(parents=True, exist_ok=True, mode=0o700)
     return path
+
+
+def host_name():
+    return "core-1" if installed_core() and not os.getenv("PHOENIX_CORE_PORT") else "host"
 
 
 def send(sock, message):
@@ -50,7 +61,7 @@ def receive(reader):
 
 
 def connect(auto_start=False, wait_for_host=False):
-    locator = state_dir() / "host.json"
+    locator = state_dir() / (host_name() + ".json")
     deadline = time.monotonic() + 12
     started = False
     while True:

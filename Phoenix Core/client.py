@@ -25,6 +25,29 @@ MODELS={
 }
 
 
+def transcript(messages):
+    if not isinstance(messages,list):
+        raise ValueError('Expected messages')
+    clean=[]
+    for item in messages:
+        if not isinstance(item,dict) or item.get('images') or item.get('tool_calls'):
+            raise ValueError('Text messages only')
+        content=item.get('content')
+        if isinstance(content,list):
+            if not all(isinstance(x,dict) and x.get('type')=='text' and isinstance(x.get('text'),str) for x in content):
+                raise ValueError('Text parts only')
+            content=''.join(x['text'] for x in content)
+        clean.append(dict(role=item.get('role'),content=content))
+    return engine.prepare('lfm',[dict(messages=clean)],1,None)[0]['messages']
+
+
+def chat_limit(capacity, requested):
+    """Common per-turn maximum. The context guard still protects required input."""
+    if type(requested) is not int or requested <= 0:
+        raise ValueError('Invalid output limit')
+    return min(requested, capacity//2)
+
+
 def open_chat(alias,*,evaluation=None):
     if alias=='auto':
         return AutoChat(evaluation)
@@ -37,7 +60,7 @@ def open_chat(alias,*,evaluation=None):
 
 
 class AutoChat:
-    """Swap at a turn boundary only. A loaded LFM3 handles short greetings too."""
+    """Swap at a turn boundary only. Choose from the transcript, independent of the previous client."""
     capacity=1024
     def __init__(self,evaluation):
         self.evaluation=evaluation
@@ -51,7 +74,7 @@ class AutoChat:
         users=[m for m in messages if m['role']=='user']
         greeting=(len(users)==1 and users[0]['content'].strip().lower().strip('!.?, ') in
                   ('hi','hello','hey','good morning','good evening') and not (options or {}).get('evidence'))
-        target='230m' if greeting and self.alias!='lfm3' else 'lfm3'
+        target='230m' if greeting else 'lfm3'
         if target!=self.alias:
             self.close()
             self.current=open_chat(target,evaluation=self.evaluation)
@@ -76,6 +99,7 @@ class TextChat:
     def respond(self,messages,limit=96,on_text=None,*,thinking=False,options=None):
         if thinking:
             raise ValueError('Thinking is unavailable in Core text mode')
+        limit=chat_limit(self.capacity,limit)
         return self.policy.run(messages,options,lambda brief:self._answer(brief,limit,on_text))
 
     def _answer(self,messages,limit,on_text):
@@ -120,6 +144,7 @@ class Chat:
             raise
 
     def respond(self,messages,limit=96,on_text=None,*,options=None):
+        limit=chat_limit(self.capacity,limit)
         return self.policy.run(messages,options,lambda brief:FusedChat.respond(self,brief,limit,on_text))
 
     def respond_ids(self,ids,limit,on_text=None):

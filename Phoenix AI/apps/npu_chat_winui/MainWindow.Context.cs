@@ -53,7 +53,7 @@ public sealed partial class MainWindow
     private void UpdateContextCapsule()
     {
         if (ContextCapsule is null) return;
-        int loaded = !LocalEngine.CorePreview && selectedModel == LocalModel.Lfm230 && activeBackend == LocalBackend.Npu
+        int loaded = !LocalEngine.CoreEnabled && selectedModel == LocalModel.Lfm230 && activeBackend == LocalBackend.Npu
             ? capacity : selectedCapacity;
         string loadedDevice = TurnDevice;
         if (warmScheduled is { Alive: true, Capacity: > 0 } worker)

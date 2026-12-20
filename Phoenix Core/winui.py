@@ -1,9 +1,9 @@
-"""Opt-in Phoenix AI worker. Same newline-delimited protocol as the portable app."""
+"""Phoenix Core desktop and terminal worker. Same newline-delimited protocol as the portable app."""
 import contextlib
 import json
 import sys
 import traceback
-from client import open_chat
+from client import open_chat,transcript
 from gemma4_npu_chat import emit
 
 
@@ -19,13 +19,11 @@ def serve(chat):
         chat.policy.notice=forecast
         try:
             if job['kind']!='chat' or any(job.get(k) for k in ('tools','thinking','response_schema','stop','require_complete')):
-                raise ValueError('Core preview supports plain text chat only.')
-            # Leave space for the prompt. The desktop already owns continuation.
-            limit=min(job.get('max_tokens',96),chat.capacity//2)
-            result=chat.respond(job['messages'],limit,options=job.get('phoenix'),
+                raise ValueError('Phoenix Core supports plain text chat only.')
+            result=chat.respond(transcript(job['messages']),job.get('max_tokens',96),options=job.get('phoenix'),
                 on_text=lambda text,replace:emit('chunk',id=request,text=text,replace=replace))
             emit('reply',id=request,**result)
-        except ValueError as error:
+        except (ValueError,KeyError,TypeError) as error:
             emit('error',id=request,text=str(error))
 
 if __name__=='__main__':

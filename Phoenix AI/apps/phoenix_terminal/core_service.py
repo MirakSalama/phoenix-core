@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import threading
+import subprocess
 from contextlib import contextmanager
 from http.client import HTTPConnection, HTTPException
 
@@ -49,12 +50,15 @@ class TaskBudget:
 
 class CoreService:
     require_dispositions=True
-    def __init__(self,port):
-        self.port=int(port)
-        if not 1<=self.port<=65535:raise ValueError('Invalid Core port')
+    def __init__(self,port=None,*,local=None):
+        self.local=local
+        self.worker=None
+        self.guard=threading.RLock()
+        self.port=None if local else int(port)
+        if not local and not 1<=self.port<=65535:raise ValueError('Invalid Core port')
         self.key=os.getenv('PHOENIX_CORE_KEY','')
-        self.cap=os.getenv('PHOENIX_MAX_AUTONOMY','independent')
-        self.d1=os.getenv('PHOENIX_CORE_D1')=='1'
+        self.cap=os.getenv('PHOENIX_MAX_AUTONOMY','guided' if local else 'independent')
+        self.d1=os.getenv('PHOENIX_CORE_D1','1')=='1'
         self.budget=TaskBudget()
         self.latest={}
         self.mode='guided'
@@ -79,12 +83,47 @@ class CoreService:
             conn.close()
 
     def status(self):
-        return dict(core=self.request('/phoenix/status'),budget=self.budget.status())
+        info=(dict(model='phoenix-auto-npu',breath=self.latest,local=True,
+                   pid=getattr(self.worker,'pid',None)) if self.local else self.request('/phoenix/status'))
+        return dict(core=info,budget=self.budget.status())
+
+    def close(self):
+        with self.guard:
+            worker,self.worker=self.worker,None
+            if worker is not None:
+                try:
+                    child=worker.tree.process
+                    child.stdin.close()
+                    child.wait(timeout=15)
+                except (OSError, TimeoutError, subprocess.TimeoutExpired):
+                    pass
+                finally:
+                    worker.close()
+
+    def complete(self,job,cancel):
+        if not self.local:
+            result=self.request('/v1/chat/completions',job,cancel)
+            choice=result['choices'][0]
+            return result['phoenix'],choice['message']['content'],choice['finish_reason']=='stop'
+        from models import _Worker
+        with self.guard:
+            try:
+                if self.worker is None:
+                    self.worker=_Worker(self.local.app,self.local.models,'core')
+                    self.worker.wait('ready',cancel,35)
+                row=self.worker.request(dict(kind='chat',**job),cancel,150)
+                return row,row['response'],row['stopped_on_eos']
+            except ValueError:
+                # A rejected request does not invalidate the engine.
+                raise
+            except BaseException:
+                self.close()
+                raise
 
     def begin(self):
         self.budget=TaskBudget()
         self.latest={}
-        self.model=self.request('/phoenix/status')['model']
+        self.model=self.status()['core']['model']
         self.mode='guided'
 
     def answer(self,messages,cancel,emit,*,role='writer',limit=96,phase='chat'):
@@ -94,14 +133,12 @@ class CoreService:
         with self.budget.reserve(role,job,cancel) as receipt:
             emit('model',**fields,status='started')
             try:
-                result=self.request('/v1/chat/completions',job,cancel)
-                if result['phoenix']['device']!='Phoenix NPU1':raise ValueError('Unexpected provider')
-                report=result['phoenix']['breath']
+                metadata,answer,finished=self.complete(job,cancel)
+                if metadata['device']!='Phoenix NPU1':raise ValueError('Unexpected provider')
+                report=metadata['breath']
                 self.latest=report
                 receipt['generated_tokens']=report['generated']
-                choice=result['choices'][0]
-                answer=choice['message']['content']
-                if not answer.strip() or choice['finish_reason']!='stop':
+                if not answer.strip() or not finished:
                     raise ValueError('Incomplete response. No completion recorded.')
                 if cancel.is_set():raise InterruptedError('Cancelled')
                 emit('model',**dict(fields,model=report['worker']),status='completed',breath=report,
@@ -116,7 +153,20 @@ class CoreService:
         greeting=prompt.strip().lower().strip('!.?, ') in ('hi','hey','hello','good morning','good evening')
         intent='quick' if greeting else 'standard'
         source='local policy'
-        if self.d1 and not greeting:
+        routing=None
+        if self.d1 and not greeting and self.cap=='guided' and len(prompt)<=1500:
+            # Guided chat has one worker. Skip a second D1 call to estimate staffing.
+            from decision import query
+            try:
+                result=owner.systemone(query(prompt,['local','web']),cancel,emit)
+                route=result['answers']['route']['choice']
+                routing=dict(route=route,source=result['source'],device=result['device'])
+                source=f"{route} via {result['source']} on {result['device']}"
+            except InterruptedError:
+                raise
+            except (OSError,RuntimeError,ValueError,KeyError,TypeError):
+                source='local policy (D1 unavailable)'
+        elif self.d1 and not greeting:
             intent,self.mode=owner.plan_agent(prompt,cancel,emit)
             source='D1 or guided fallback'
         elif not greeting:
@@ -125,9 +175,11 @@ class CoreService:
         role='gatekeeper' if greeting else 'writer'
         emit('status',message=f'{source} · {role} · one worker · {self.model}')
         system='You are Phoenix, a local assistant. Never claim actions without tool evidence. Request /test for code edits.'
+        if routing and routing['route']=='web':
+            system+=' No live search is available. Disclose this limitation and avoid unverified current facts.'
         messages=[dict(role='system',content=system),*history,dict(role='user',content=prompt)]
         answer=self.answer(messages,cancel,emit,role=role,limit=40 if greeting else 96)
-        return dict(success=True,reply=answer,intent=intent,planned_workers=1,breath=self.latest,budget=self.budget.status())
+        return dict(success=True,reply=answer,intent=intent,planned_workers=1,routing=routing,breath=self.latest,budget=self.budget.status())
 
     @staticmethod
     def brief(messages):

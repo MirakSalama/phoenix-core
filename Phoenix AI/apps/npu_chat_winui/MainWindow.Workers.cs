@@ -205,6 +205,7 @@ public sealed partial class MainWindow
     private void SetDecisionActivity(bool active)
     {
         decisionActive = active;
+        if (!active && retireDecisionRouter) RetireDecisionRouter();
         UpdateWorkerPanel();
     }
 
@@ -244,7 +245,7 @@ public sealed partial class MainWindow
             gatekeeperActive ? "Replying" : npuAvailable ? "Ready" : "Unavailable";
         bool listening = phase == Phase.Listening;
         string dictationState = dictationActive ? "Transcribing" : listening ? "Listening" : dictationAvailable ? "Ready" : "Unavailable";
-        SetIndicator(routerLight, "brain", "D1 router", routerState, decisionActive, device: "CPU");
+        SetIndicator(routerLight, "brain", "D1 router", routerState, decisionActive, device: "CPU / RTX");
         SetIndicator(gatekeeperLight, ModelGlyph(LocalModel.Lfm230), "Gatekeeper", gatekeeperState, gatekeeperActive, device: "NPU");
         SetIndicator(dictationLight, "mic", "Parakeet", dictationState, dictationActive, listening: listening, device: dictationDevice);
 

@@ -123,7 +123,7 @@ public sealed partial class MainWindow
             ("LFM3 1.7B", "1.7B · General chat and reasoning", "lfm3-1.7b"),
             ("Qwen 3.5 2B", "2B · Local tools and general chat", "lmstudio-community/Qwen3.5-2B-GGUF"));
         Suggest("Decision and tool use",
-            ("D1 Omni 600M", "Phoenix’s dedicated router on CPU · Managed in Settings", "d1-omni-600m"),
+            ("D1 Omni 600M", "Phoenix’s decision router on RTX Vulkan · Managed in Settings", "d1-omni-600m"),
             ("FunctionGemma 270M", "270M · Candidate for tool selection", "functiongemma"));
 
         find.Click += async (_, _) => await Find(true);
@@ -364,7 +364,7 @@ public sealed partial class MainWindow
                 bool visible = ModelLibrary.IsVisible(model);
                 if (!builtIn && !visible && bytes == 0) continue;
                 bool selected = selectedModel == model;
-                bool verified = npuEngine && (model == LocalModel.Lfm230 && !LocalEngine.CorePreview ? npuAvailable : LocalEngine.IsVerified(project, model));
+                bool verified = npuEngine && (model == LocalModel.Lfm230 && !LocalEngine.CoreEnabled ? npuAvailable : LocalEngine.IsVerified(project, model));
                 string source = ModelLibrary.Find(model)?.Source ?? (model == LocalModel.Gemma
                     ? "Optional · Select manually to use" : model == LocalModel.Qwen35 ? "Recommended for local tools" : "Built in");
                 var measured = saved?.Where(row => row.Model == model && row.DecodeRate > 0).MaxBy(row => row.DecodeRate);

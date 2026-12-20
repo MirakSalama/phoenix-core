@@ -3,13 +3,17 @@ using System.Text;
 
 namespace NpuChat;
 
-internal static class SharedTerminalRouter
+internal sealed class SharedTerminalRouter : IDisposable
 {
     private static string Python(string project) => Path.Combine(project, "runtime", "python", "python.exe");
     private static string Proxy(string project) => Path.Combine(project, "apps", "phoenix_terminal", "desktop_d1.py");
     internal static bool Installed(string project) => File.Exists(Python(project)) && File.Exists(Proxy(project));
 
-    internal static async Task<string> RunAsync(string project, string? query, CancellationToken token)
+    private readonly SemaphoreSlim gate = new(1, 1);
+    private Process? proxy;
+    private volatile bool disposed;
+
+    private static Process Start(string project, bool release, CancellationToken token)
     {
         token.ThrowIfCancellationRequested();
         var start = new ProcessStartInfo(Python(project))
@@ -21,34 +25,58 @@ internal static class SharedTerminalRouter
         };
         foreach (string arg in new[] { "-E", "-s", "-B", "-X", "utf8", Proxy(project) })
             start.ArgumentList.Add(arg);
-        if (query is null) start.ArgumentList.Add("--release");
-        using var process = Process.Start(start) ?? throw new InvalidOperationException("Could not start the D1 proxy.");
-        // The proxy owns a connection to the shared host. Its exit cancels this request only.
-        using var registration = token.Register(() =>
-        {
-            try { if (!process.HasExited) process.Kill(); }
-            catch (Exception error) when (error is InvalidOperationException or System.ComponentModel.Win32Exception) { }
-        });
-        var output = process.StandardOutput.ReadToEndAsync();
-        var errors = process.StandardError.ReadToEndAsync();
+        start.ArgumentList.Add(release ? "--release" : "--pipe");
+        var process = Process.Start(start) ?? throw new InvalidOperationException("Could not start the D1 proxy.");
+        process.BeginErrorReadLine();
+        return process;
+    }
+
+    internal async Task<string> RunAsync(string project, string? query, CancellationToken token)
+    {
+        await gate.WaitAsync(token);
         try
         {
-            if (query is not null) await process.StandardInput.WriteLineAsync(query.AsMemory(), token);
-            process.StandardInput.Close();
-            await process.WaitForExitAsync(token);
-            string result = await output;
-            string diagnostic = (await errors).Trim();
-            if (process.ExitCode != 0)
-                throw new InvalidOperationException($"Shared D1 failed (exit {process.ExitCode}). {diagnostic}");
-            return result;
+            ObjectDisposedException.ThrowIf(disposed, this);
+            if (proxy is null || proxy.HasExited)
+            {
+                proxy?.Dispose();
+                proxy = Start(project, query is null, token);
+            }
+            if (query is null)
+            {
+                await proxy.WaitForExitAsync(token);
+                return "";
+            }
+            await proxy.StandardInput.WriteLineAsync(query.AsMemory(), token);
+            return await proxy.StandardOutput.ReadLineAsync(token)
+                ?? throw new InvalidOperationException("The shared D1 proxy disconnected.");
+        }
+        catch
+        {
+            // Discard an interrupted reply so it cannot reach the next request.
+            Stop();
+            throw;
         }
         finally
         {
-            if (!process.HasExited)
-            {
-                try { process.Kill(); }
-                catch (InvalidOperationException) { }
-            }
+            gate.Release();
+            if (disposed) Dispose();
         }
+    }
+
+    private void Stop()
+    {
+        using var process = proxy;
+        proxy = null;
+        try { if (process is { HasExited: false }) process.Kill(); }
+        catch (Exception error) when (error is InvalidOperationException or System.ComponentModel.Win32Exception) { }
+    }
+
+    public void Dispose()
+    {
+        disposed = true;
+        if (!gate.Wait(0)) return; // The active query will clean up on exit.
+        try { Stop(); }
+        finally { gate.Release(); }
     }
 }

@@ -305,6 +305,7 @@ public sealed partial class MainWindow : Window
                     DiagnosticLog.Write("cloud", "Could not read selected provider: " + ex.GetType().Name);
                 }
                 cloudKey = ReadResearchKey(researchProvider);
+                RefreshDecisionResidency();
                 StartBridge(!LocalEngine.HasNpuRuntime);
                 _ = RestoreLanAccessAsync();
             }
@@ -319,7 +320,7 @@ public sealed partial class MainWindow : Window
     private void StartBridge(bool voiceOnly)
     {
         // Core needs all five columns. Keep voice services without loading the 230M gatekeeper.
-        voiceOnly |= LocalEngine.CorePreview;
+        voiceOnly |= LocalEngine.CoreEnabled;
         bridgeVoiceOnly = voiceOnly;
         int id = ++bridgeId;
         try
@@ -388,7 +389,7 @@ public sealed partial class MainWindow : Window
         {
             return;
         }
-        if (!LocalEngine.CorePreview && activeBackend == LocalBackend.Npu && TurnModel == LocalModel.Lfm230)
+        if (!LocalEngine.CoreEnabled && activeBackend == LocalBackend.Npu && TurnModel == LocalModel.Lfm230)
         {
             RouteLocal(this.phase == Phase.Thinking && !cloudReply && currentReply != null, "NPU worker unavailable");
             return;
@@ -627,7 +628,7 @@ public sealed partial class MainWindow : Window
             text = "What can you tell me about the attached files?";
         }
         string queryText = PhoenixPersonality.UserPrompt(text);
-        if (!hasAttachments && UseFastIngress &&
+        if (!hasAttachments && UseFastIngress && !LocalEngine.CoreEnabled &&
             (WorkScheduler.CasualOpening().IsMatch(queryText) || PhoenixPersonality.Greeting(text, workspace.Personality) is not null))
         {
             cloudReply = false;
@@ -945,7 +946,7 @@ public sealed partial class MainWindow : Window
         pendingLocalTurn = false;
         localStream.Clear();
         lastStreamUpdate = 0L;
-        secondaryTurn = LocalEngine.CorePreview || TurnModel != LocalModel.Lfm230 || activeBackend != LocalBackend.Npu;
+        secondaryTurn = LocalEngine.CoreEnabled || TurnModel != LocalModel.Lfm230 || activeBackend != LocalBackend.Npu;
         SetReplySource(voiceEnabled ? "PHOENIX" : (secondaryTurn ? SelectedReplySource : "LOCAL NPU"));
         SetPhase(Phase.Thinking, ThinkingRequested ? ("Reasoning on " + TurnDevice) : null);
         if (secondaryTurn)
@@ -979,7 +980,7 @@ public sealed partial class MainWindow : Window
             {
                 throw new InvalidOperationException("Select the model again to start its local worker.");
             }
-            bool thinking = ThinkingRequested;
+            bool thinking = !modelEngine.UsesCore && ThinkingRequested;
             modelEngine.Send(new
             {
                 kind = "chat",
@@ -1180,7 +1181,7 @@ public sealed partial class MainWindow : Window
                 }
                 return false;
             }
-            if (LocalEngine.CorePreview)
+            if (LocalEngine.CoreEnabled)
                 return LocalEngine.HasNpuRuntime && LocalEngine.IsVerified(project, model);
             if (npuAvailable)
             {
@@ -1227,7 +1228,7 @@ public sealed partial class MainWindow : Window
 
     private void FinishStartup()
     {
-        if (LocalEngine.CorePreview)
+        if (LocalEngine.CorePreview || (LocalEngine.CoreEnabled && CanUse(LocalModel.Lfm3, LocalBackend.Npu)))
         {
             desktopWorkMode = WorkMode.Manual;
             desktopBackend = LocalBackend.Npu;
@@ -1272,7 +1273,7 @@ public sealed partial class MainWindow : Window
 
     private string ModelSummary()
     {
-        int context = ((!LocalEngine.CorePreview && TurnModel == LocalModel.Lfm230 && activeBackend == LocalBackend.Npu) ? capacity : selectedCapacity);
+        int context = ((!LocalEngine.CoreEnabled && TurnModel == LocalModel.Lfm230 && activeBackend == LocalBackend.Npu) ? capacity : selectedCapacity);
         return SelectedReplySource + ((context > 0) ? $" · {context:N0} context tokens" : "");
     }
 
@@ -1300,7 +1301,7 @@ public sealed partial class MainWindow : Window
             SetPhase(Phase.Failed, error);
             return;
         }
-        bool primary = !LocalEngine.CorePreview && TurnModel == LocalModel.Lfm230 && backend == LocalBackend.Npu;
+        bool primary = !LocalEngine.CoreEnabled && TurnModel == LocalModel.Lfm230 && backend == LocalBackend.Npu;
         if (primary || (modelEngine != null && activeBackend == backend))
         {
             if (primary)
@@ -2460,7 +2461,7 @@ public sealed partial class MainWindow : Window
         panel.Children.Add(routerToggle);
         panel.Children.Add(new TextBlock
         {
-            Text = (routerInstalled ? "Runs on the CPU to help choose a public search, a page, or relevant local context, and estimate the work needed." : "Install d1-omni-600M with Get-Model.cmd in Models or Downloadables."),
+            Text = (routerInstalled ? "CPU rules handle clear requests. D1 uses RTX Vulkan to choose between eligible sources and estimate the work needed." : "Install d1-omni-600M with Get-Model.cmd in Models or Downloadables."),
             TextWrapping = TextWrapping.Wrap,
             MaxWidth = 390.0,
             FontSize = 12.0
