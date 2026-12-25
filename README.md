@@ -4,6 +4,14 @@
 
 [Personal website](https://miraksalama.github.io/) · [Project page](https://miraksalama.github.io/phoenix-core/) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/) · [Phase 6 results](Phoenix%20Core/qa/PHASE6.md) · [Research archive](https://github.com/MirakSalama/xdna-first-gen-is-alive)
 
+## Research update · 25 December 2026
+
+The local Rust RC12 candidate recorded nine passing worker rows and one Bionic desktop check. Bonsai 4B and full Phoenix AI verification remain open. The scoped LFM filler timings do not establish general chat accuracy. This page still describes the published 1.0 line. No new runtime release or change to defaults.
+
+[Silicon Lab 227–237](https://miraksalama.github.io/silicon-lab/results.html) · [Windows XRT starter](https://github.com/MirakSalama/xdna-first-gen-is-alive/blob/main/results/234/RESULTS.md) · [Development QA](https://github.com/MirakSalama/xdna-first-gen-is-alive/blob/main/results/rc12.md) · [Credits and licenses](https://github.com/MirakSalama/xdna-first-gen-is-alive/blob/main/results/SOURCES.md)
+
+## Published runtime
+
 ## Ternary Bonsai on AMD XDNA 1
 
 Phoenix Flow selects the resident 225 kernel for 2B and 226 for the larger checkpoints. New profiles must match the reference token, full vocabulary scores and recurrent and attention state before caching.
