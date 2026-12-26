@@ -1,5 +1,7 @@
 # Phoenix Core 1.0
 
+**Research update · Experiments 244–250.** On a Windows Ryzen 5 8645HS, the A3 device program reduced the wait for first text from 464.6 to 423.3 seconds on a synthetic 1,877-token request. The warm tool-result answer still failed. This research update contains no DP1 executable and changes no supported configuration. [Measurements, limits and credits](research/244-250.md) · [Project page](https://miraksalama.github.io/phoenix-core/)
+
 **Local text and vision inference on first-generation AMD Ryzen AI NPUs.** Phoenix Core is a Windows development runtime for XDNA 1. Phoenix Flow picks a validated execution plan for each workload. Phoenix Breath checks whether the request and its answer will fit before the NPU begins processing the prompt.
 
 [Personal website](https://miraksalama.github.io/) · [Project page](https://miraksalama.github.io/phoenix-core/) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/) · [Phase 6 results](Phoenix%20Core/qa/PHASE6.md) · [Research archive](https://github.com/MirakSalama/xdna-first-gen-is-alive)
