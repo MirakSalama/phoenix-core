@@ -6,6 +6,12 @@
 
 [Personal website](https://miraksalama.github.io/) · [Project page](https://miraksalama.github.io/phoenix-core/) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/) · [Phase 6 results](Phoenix%20Core/qa/PHASE6.md) · [Research archive](https://github.com/MirakSalama/xdna-first-gen-is-alive)
 
+## Rust-first development direction
+
+The next Phoenix Core runtime is being developed in Rust with hardware-aware scheduling and exact model, context and device admission. A3/DP1 is the current **locally qualified developer-preview candidate** for one Windows Ryzen 5 8645HS and Qwen2.5 0.5B Instruct Q4_K_M. Two clean host builds matched byte for byte; the isolated headless smoke delivered first text in 5.07 s and its warm follow-up in 2.43 s. Long-context latency and strict tool accuracy remain open.
+
+[Development roadmap](ROADMAP.md) · [Silicon Lab: DP1 results](https://miraksalama.github.io/silicon-lab/results.html#rust-dp1)
+
 ## Research update · 25 December 2026
 
 The local Rust RC12 candidate recorded nine passing worker rows and one Bionic desktop check. Bonsai 4B and full Phoenix AI verification remain open. The scoped LFM filler timings do not establish general chat accuracy. This page still describes the published 1.0 line. No new runtime release or change to defaults.
