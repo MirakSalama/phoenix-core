@@ -2,7 +2,7 @@
 
 [Project](https://miraksalama.github.io/phoenix-core/) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/results.html) · [Experiments 244–250](research/244-250.md)
 
-Updated 27 December 2026. [A3/DP1 source-only developer preview](previews/a3-dp1/) is now published under existing component-specific terms, with the reviewed tree and external prerequisites. Precompiled distribution and broader support remain separate. Phoenix Core 1.0 remains the historical public source snapshot. The development direction is now a hardware-aware Rust inference core for Windows XDNA 1, with a narrow A3/DP1 text path. The goal is a useful, reproducible runtime, not a peak-TOPS record. The milestones below distinguish completed local checks from planned work.
+Updated 27 December 2026. [Rust v1.0.0 source](https://github.com/MirakSalama/phoenix-core/tree/44b4526b89f2243c646e8c79e7b7143c4d879816/releases/rust-v1.0.0) is published for one Windows configuration. [DP1](previews/a3-dp1/) and the original 1.0 snapshot remain intact. Existing terms apply. Compiled distribution remains unresolved.
 
 ## Current checkpoint
 
@@ -12,13 +12,24 @@ Updated 27 December 2026. [A3/DP1 source-only developer preview](previews/a3-dp1
 
 ## 251–252 research checkpoint
 
-[252 results](research/251-252.md): verified structured session separation, exact full-layer replay and 568,602 completed NPU commands, no reported errors. Compact KV snapshots and split reads lost inclusive wall time, so neither is adopted. The next step is a staged Phoenix AI plain-text adapter with trusted conversation scope, followed by live client qualification. The reviewed DP1 source is the public baseline; later candidate code and binaries remain separate.
+[252 results](research/251-252.md): verified structured session separation, exact full-layer replay and 568,602 completed NPU commands, no reported errors. Compact KV snapshots and split reads lost inclusive wall time, so neither is adopted. The staged adapter and live app checks followed in 253 and 256. The DP1 baseline remains available alongside Rust v1.
+
+## Rust v1 gate · Experiments 253–256
+
+Rust v1 retains A3 arithmetic and 252 session ownership. The 254 scheduler picks the smallest paired attention window. [Measured results](research/253-256.md) include an 11.7% fresh and 9.7% warm reduction in time to first text on the loaded pipe. Both isolated Phoenix AI tests passed. No general desktop, Agent or model support is implied.
+
+## Rust v1.1 priorities · planned only
+
+1. **Experiment 257, pending design discussion.** Evaluate persistent or fused execution to reduce prefill submissions and intermediate movement. Keep projection priming, masks and ordered arithmetic. Require exact layer, KV, logit, token, EOS and session checks, cancellation and retry. Compare matched full-request wall time and first text with v1. A kernel-only win is insufficient.
+2. Scale context efficiently toward 4K and 8K. Measure memory and active-history cost before raising the current 2,048-position limit.
+3. Investigate EBS8 correction separately. The best weight exceptions still missed 3 of 384 new projection checks. Keep packed arithmetic and caches out of the release.
+4. Reproduce on a second Windows machine, beginning with Experiment 234. Qualify each application separately before claiming installed support. Resolve binary and device-asset rights before distributing compiled packages.
 
 ## Delivery trajectory
 
 | Priority | Workstream | Acceptance |
 |---|---|---|
-| P0 | Publish reviewed research and the narrow Rust source preview | A3/DP1 source published with component notices, exact tree and build guide; one-PC local smoke. Publish later qualified changes incrementally. Keep precompiled artifact distribution separate. |
+| Done | Scoped Rust source | DP1 and Rust v1.0.0 published with existing component notices, measured limits and local validation instructions. |
 | P0 | Hardware-fit runtime | Map arithmetic, memory banks, program/data limits, tiles, DMA routes and scheduling constraints to tested shapes. Preserve the required preceding projection and arithmetic state. No unsupported device claims. |
 | P0 | End-to-end latency | Prioritize attention weighted-value dataflow, feed-forward cost and resident execution; measure readiness, prefill, first delivered text, fixed-token decode, total time, memory and actual placement. Promote only correctness-preserving, repeatable gains on matched requests. |
 | P1 | Phoenix Breath 3 | Count final rendered tokens and reserve output; reuse exact prefixes before optional history compaction; scope and validate memory, preserve corrections and tool exchanges. Measure compaction plus new prefill and subsequent warm turns separately. |

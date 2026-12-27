@@ -1,18 +1,34 @@
 # Phoenix Core
 
+## Rust v1.0.0 · Windows XDNA 1 · source-only developer release
+
+**[Get the reviewed 42-file source](https://github.com/MirakSalama/phoenix-core/tree/44b4526b89f2243c646e8c79e7b7143c4d879816/releases/rust-v1.0.0)** · [Build and validate](https://github.com/MirakSalama/phoenix-core/blob/44b4526b89f2243c646e8c79e7b7143c4d879816/releases/rust-v1.0.0/REPRODUCE.md) · [Experiment 256](research/253-256.md) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/results.html#rust-256) · [Credits](releases/rust-v1.0.0/CREDITS.md)
+
+Build a local greedy text worker for Qwen2.5-0.5B-Instruct Q4_K_M. Verified on one Windows Ryzen 5 8645HS in Performance mode, columns 1–4, 16 tiles and 2,048 total positions. The worker retains A3 arithmetic, adds session ownership and selects the smallest attention window covering each query pair. No weights, installer, generated programs or installed-client support are included. Existing [component terms](PUBLICATION.md) apply without a new license grant.
+
+Median first text on the loaded pipe versus 252 fell from 4.978 to 4.396 s fresh, 2.398 to 2.165 s warm and 185.373 to 177.449 s long. Two samples per arm after replacing two standby interruptions. Both seven-scenario Phoenix AI preview checks passed, including the regular composer via UI Automation. Long prompts still take minutes and sustained decode did not improve.
+
+Use tag **rust-v1.0.0**, source tree `c7f8ea57da321b3e7ba4826b2d603f3814a9922a`. GitHub's automatic archives contain the whole repository. The older [v1.0.0 snapshot](https://github.com/MirakSalama/phoenix-core/tree/v1.0.0) and earlier previews remain available.
+
+## Earlier releases and research
+
 **Rust developer preview 1 (A3/DP1) · 27 December 2026 · Source only.** The first Rust preview is now published as a separate, reviewed 42-file source tree. [Inspect the source and scope](previews/a3-dp1/) · [Build and local qualification guide](previews/a3-dp1/REPRODUCE.md) · [Credits and terms](previews/a3-dp1/CREDITS.md). The historical Phoenix Core 1.0 snapshot remains intact. No binaries, models, drivers, installers or generated device images are distributed.
 
 **Research update · Experiments 244–250.** On a Windows Ryzen 5 8645HS, the A3 device program reduced the wait for first text from 464.6 to 423.3 seconds on a synthetic 1,877-token request. The warm tool-result answer still failed. This research update contains no DP1 executable and changes no supported configuration. [Measurements, limits and credits](research/244-250.md) · [Project page](https://miraksalama.github.io/phoenix-core/)
 
-**Local text and vision inference on first-generation AMD Ryzen AI NPUs.** Phoenix Core is a Windows development runtime for XDNA 1. Phoenix Flow picks a validated execution plan for each workload. Phoenix Breath checks whether the request and its answer will fit before the NPU begins processing the prompt.
+**Historical project scope · local text and vision inference on first-generation AMD Ryzen AI NPUs.** Phoenix Core is a Windows development runtime for XDNA 1. Phoenix Flow picks a validated execution plan for each workload. Phoenix Breath checks whether the request and its answer will fit before the NPU begins processing the prompt.
 
 [Personal website](https://miraksalama.github.io/) · [Project page](https://miraksalama.github.io/phoenix-core/) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/) · [Phase 6 results](Phoenix%20Core/qa/PHASE6.md) · [Research archive](https://github.com/MirakSalama/xdna-first-gen-is-alive)
 
 **Research update · Experiments 251–252.** A later isolated Rust session-ownership candidate completed 568,602 NPU commands without reported errors on the same 8645HS. Lossless compact KV snapshots and split reads were slower in the measured paths and were not promoted. Shared-client integration remains under development. [Research and methodology](research/251-252.md).
 
+## Rust v1 qualification
+
+[Experiments 253–256](research/253-256.md) cover a staged Phoenix AI conversation, adaptive attention history and packed arithmetic. First pipe text arrived 11.7% earlier fresh and 9.7% earlier warm versus 252 in Performance mode on one Ryzen 5 8645HS. In an isolated Phoenix AI preview, first rendered text took 4.383 / 2.161 seconds fresh / warm via the ordinary composer. One automated UI run, no installed application claim. The available [A3 source preview](previews/a3-dp1/) remains separate. No v1 executable is offered.
+
 ## Rust-first development direction
 
-The next Phoenix Core runtime is being developed in Rust with hardware-aware scheduling and exact model, context and device admission. A3/DP1 is the current **published source-only developer preview** for one Windows Ryzen 5 8645HS and Qwen2.5 0.5B Instruct Q4_K_M. Two clean host builds matched byte for byte; the isolated headless smoke delivered first text in 5.07 s and its warm follow-up in 2.43 s. Long-context latency and strict tool accuracy remain open.
+Rust v1 builds on DP1. The earlier DP1 headless smoke test delivered first text in 5.07 s fresh and 2.43 s warm. The next priorities are prefill latency and context scaling. Strict tool accuracy remains open.
 
 [A3/DP1 source](previews/a3-dp1/) · [Development roadmap](ROADMAP.md) · [Silicon Lab: DP1 results](https://miraksalama.github.io/silicon-lab/results.html#rust-dp1)
 
@@ -26,7 +42,7 @@ The local Rust RC12 candidate recorded nine passing worker rows and one Bionic d
 
 [Silicon Lab 227–243](https://miraksalama.github.io/silicon-lab/results.html) · [Windows XRT starter](https://github.com/MirakSalama/xdna-first-gen-is-alive/blob/main/results/234/RESULTS.md) · [Development QA](https://github.com/MirakSalama/xdna-first-gen-is-alive/blob/main/results/rc12.md) · [Credits and licenses](https://github.com/MirakSalama/xdna-first-gen-is-alive/blob/main/results/SOURCES.md)
 
-## Published runtime
+## Historical Phoenix Core 1.0 runtime
 
 ## Ternary Bonsai on AMD XDNA 1
 
