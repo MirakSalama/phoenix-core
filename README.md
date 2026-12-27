@@ -8,6 +8,8 @@
 
 [Personal website](https://miraksalama.github.io/) · [Project page](https://miraksalama.github.io/phoenix-core/) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/) · [Phase 6 results](Phoenix%20Core/qa/PHASE6.md) · [Research archive](https://github.com/MirakSalama/xdna-first-gen-is-alive)
 
+**Research update · Experiments 251–252.** A later isolated Rust session-ownership candidate completed 568,602 NPU commands without reported errors on the same 8645HS. Lossless compact KV snapshots and split reads were slower in the measured paths and were not promoted. Shared-client integration remains under development. [Research and methodology](research/251-252.md).
+
 ## Rust-first development direction
 
 The next Phoenix Core runtime is being developed in Rust with hardware-aware scheduling and exact model, context and device admission. A3/DP1 is the current **published source-only developer preview** for one Windows Ryzen 5 8645HS and Qwen2.5 0.5B Instruct Q4_K_M. Two clean host builds matched byte for byte; the isolated headless smoke delivered first text in 5.07 s and its warm follow-up in 2.43 s. Long-context latency and strict tool accuracy remain open.

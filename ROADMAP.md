@@ -10,6 +10,10 @@ Updated 27 December 2026. [A3/DP1 source-only developer preview](previews/a3-dp1
 - **DP1 source published:** two clean host targets produced byte-identical workers using the locally regenerated device image; 21 instruction streams and 336 tile ELF entries matched the A3 baseline. The source-review ZIP rebuilt the same worker and passed 15 host tests. On the tested PC, the isolated smoke delivered first text at 5.066 s (45-token input) and 2.431 s (72-token continuation, 52 reused), after readiness. Startup with local validation already present took 6.543 s. All 68,515 submitted NPU jobs completed without errors in the smoke process. These are single headless observations, not GUI or broad model-quality results.
 - **Performance frontier:** paired prefill and exact A3 arithmetic improved the matched 1,877-token synthetic request from 464.644 to 423.325 s; the warm 100-new-token fixture improved from 40.026 to 35.477 s. B1/B2 showed insufficient benefit and were not promoted. Strict tool output remained 2/4 on held-out tests. No autonomous Agent support. Full application and additional device qualification remain open.
 
+## 251–252 research checkpoint
+
+[252 results](research/251-252.md): verified structured session separation, exact full-layer replay and 568,602 completed NPU commands, no reported errors. Compact KV snapshots and split reads lost inclusive wall time, so neither is adopted. The next step is a staged Phoenix AI plain-text adapter with trusted conversation scope, followed by live client qualification. The reviewed DP1 source is the public baseline; later candidate code and binaries remain separate.
+
 ## Delivery trajectory
 
 | Priority | Workstream | Acceptance |
