@@ -2,7 +2,7 @@
 
 [Project](https://miraksalama.github.io/phoenix-core/) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/results.html) · [Experiments 244–250](research/244-250.md)
 
-Updated 27 December 2026. [Rust v1.0.0 source](https://github.com/MirakSalama/phoenix-core/tree/44b4526b89f2243c646e8c79e7b7143c4d879816/releases/rust-v1.0.0) is published for one Windows configuration. [DP1](previews/a3-dp1/) and the original 1.0 snapshot remain intact. Existing terms apply. Compiled distribution remains unresolved.
+Updated 27 December 2026. [Phoenix Fusion Rust v1.1.0](https://github.com/MirakSalama/phoenix-core/tree/rust-v1.1.0/releases/rust-v1.1.0) is the current source-only release. [Rust v1.0.0 source](https://github.com/MirakSalama/phoenix-core/tree/44b4526b89f2243c646e8c79e7b7143c4d879816/releases/rust-v1.0.0) is published for one Windows configuration. [DP1](previews/a3-dp1/) and the original 1.0 snapshot remain intact. Existing terms apply. Compiled distribution remains unresolved.
 
 ## Current checkpoint
 
@@ -18,9 +18,13 @@ Updated 27 December 2026. [Rust v1.0.0 source](https://github.com/MirakSalama/ph
 
 Rust v1 retains A3 arithmetic and 252 session ownership. The 254 scheduler picks the smallest paired attention window. [Measured results](research/253-256.md) include an 11.7% fresh and 9.7% warm reduction in time to first text on the loaded pipe. Both isolated Phoenix AI tests passed. No general desktop, Agent or model support is implied.
 
-## Rust v1.1 priorities · planned only
+## Rust v1.1 qualification · Experiments 257–259
 
-1. **Experiment 257, pending design discussion.** Evaluate persistent or fused execution to reduce prefill submissions and intermediate movement. Keep projection priming, masks and ordered arithmetic. Require exact layer, KV, logit, token, EOS and session checks, cancellation and retry. Compare matched full-request wall time and first text with v1. A kernel-only win is insufficient.
+[Bounded handoff and measured results](research/257-259.md). We qualified paired gate/up and SiLU on the regular staged composer. Median time to first visible text in a staged Phoenix AI composer fell from 4.399 to 4.092 s fresh and 2.165 to 2.045 s warm. One 1,067-token desktop pipe comparison measured 177.527 → 169.227 s to first text. Long prompts still take minutes. The down projection still uses a separate submission. Arbitrary command lists, new arithmetic formats and installed clients remain outside this release.
+
+## Next priorities
+
+1. **Private capability planning.** Describe existing validated paths with explicit device, shape, arithmetic, memory, ownership and cancellation constraints. Require exact outputs and matched application timings before changing runtime selection. No new planner is included in v1.1.
 2. Scale context efficiently toward 4K and 8K. Measure memory and active-history cost before raising the current 2,048-position limit.
 3. Investigate EBS8 correction separately. The best weight exceptions still missed 3 of 384 new projection checks. Keep packed arithmetic and caches out of the release.
 4. Reproduce on a second Windows machine, beginning with Experiment 234. Qualify each application separately before claiming installed support. Resolve binary and device-asset rights before distributing compiled packages.

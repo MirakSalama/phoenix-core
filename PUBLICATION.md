@@ -2,6 +2,10 @@
 
 This is the Phoenix Core 1.0 source snapshot. The Phase 6 measurements remain available as historical evidence. Its offline policy tests and report can run independently of the AMD driver. The release workflow does not package model weights, installers, device binaries or a complete copy of any other application.
 
+## Rust v1.1.0 · Phoenix Fusion
+
+The [42 reviewed files](releases/rust-v1.1.0/) and [manifest](releases/rust-v1.1.0.sha256) are a source-only developer release. Existing component terms, copyright notices and limitations remain unchanged. Keep the [credits](releases/rust-v1.1.0/CREDITS.md), [Phoenix AI license](releases/rust-v1.1.0/Phoenix%20AI/LICENSE) and [Ryzen AI NPU Lab notice](releases/rust-v1.1.0/NOTICE-ryzenai-npu-lab.txt) with the material they cover. No additional license or redistribution permission is granted. Compiled assets, proprietary dependencies, models, validation state, desktop builds and private test data are excluded. See [qualification limits](research/257-259.md).
+
 ## Rust developer preview 1 (A3/DP1)
 
 Published 27 December 2026 as the separately reviewed [42-file source subtree](previews/a3-dp1/) (Git tree `fb28ae6d171dee9ced05a80f0f3e602ad57de164`). The original Phoenix Core 1.0 snapshot and historical evidence remain intact. This publication is under the existing component-specific terms only; it grants no new Phoenix Core permission, repository-wide license, or additional rights over third-party material. Preserve the [credits](previews/a3-dp1/CREDITS.md), [Phoenix AI MIT license](previews/a3-dp1/Phoenix%20AI/LICENSE) and [Ryzen AI NPU Lab MIT notice](previews/a3-dp1/NOTICE-ryzenai-npu-lab.txt) for their covered components. Source visibility alone is not a general license or redistribution grant.

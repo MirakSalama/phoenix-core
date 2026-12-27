@@ -1,6 +1,16 @@
 # Phoenix Core
 
-## Rust v1.0.0 · Windows XDNA 1 · source-only developer release
+## Phoenix Fusion · Rust v1.1.0 · source only
+
+**[Reviewed 42-file source](https://github.com/MirakSalama/phoenix-core/tree/rust-v1.1.0/releases/rust-v1.1.0)** · [Build and validate](releases/rust-v1.1.0/REPRODUCE.md) · [Checksums](releases/rust-v1.1.0.sha256) · [Experiments 257–259](research/257-259.md) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/results.html#rust-259) · [Credits](releases/rust-v1.1.0/CREDITS.md)
+
+This release computes paired gate/up and SiLU together on the NPU. It preserves the earlier projection order, attention schedule, session boundaries and scalar decode. We tested greedy Qwen2.5-0.5B-Instruct Q4_K_M, 2,048 total positions, on one Windows Ryzen 5 8645HS in Performance mode with 16 tiles.
+
+Median time to first visible text in a staged Phoenix AI composer fell from 4.399 to 4.092 s fresh and 2.165 to 2.045 s warm. One 1,067-token desktop pipe comparison measured 177.527 → 169.227 s to first text. Long prompts still take minutes. All four matched preview runs passed seven scenarios each, including cancellation, navigation, overflow and retry. No installed application qualification or sustained decode improvement is claimed.
+
+Use **rust-v1.1.0**, source tree `a87b6c2f1190b900401e839fc182bd8536c8909e`. GitHub's automatic archives contain the entire repository. Supply your own checkpoint, driver and tools. [Component-specific terms](PUBLICATION.md) continue unchanged.
+
+## Previous release · Rust v1.0.0 · Windows XDNA 1 · source-only developer release
 
 **[Get the reviewed 42-file source](https://github.com/MirakSalama/phoenix-core/tree/44b4526b89f2243c646e8c79e7b7143c4d879816/releases/rust-v1.0.0)** · [Build and validate](https://github.com/MirakSalama/phoenix-core/blob/44b4526b89f2243c646e8c79e7b7143c4d879816/releases/rust-v1.0.0/REPRODUCE.md) · [Experiment 256](research/253-256.md) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/results.html#rust-256) · [Credits](releases/rust-v1.0.0/CREDITS.md)
 

@@ -1,0 +1,33 @@
+[package]
+name = "phoenix-xrt"
+version = "0.1.0-dp.1"
+publish = false
+edition = "2024"
+
+[features]
+portable = []
+# Experiment 242. Opt into the paired dense schedule without changing RC12 defaults.
+dense-pipeline = []
+# Experiment 243. Only final, append-only dense text is eligible.
+incremental-text = []
+# Long dense KV storage requires the companion AIE image and stream manifest.
+dense-2048 = []
+# QA 246. Paired prompt positions require the matching single/dual tile image.
+dense-prefill = ["dense-2048","dense-pipeline"]
+
+[dependencies]
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation","Win32_Security_Cryptography"] }
+fancy-regex = "0.16"
+minijinja = { version = "2", default-features = false, features = ["builtins","fuel","adjacent_loop_items","serde"] }
+regex = "1"
+bytemuck = "=1.25.2"
+half = "=2.7.1"
+serde_json = { version = "=1.0.157", features = ["float_roundtrip"] }
+[lib]
+crate-type = ["rlib"]
+[[bin]]
+name = "phoenix-core"
+path = "src/core/main.rs"
+[profile.release]
+panic = "abort"
+
