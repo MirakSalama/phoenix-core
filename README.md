@@ -1,4 +1,6 @@
-# Phoenix Core 1.0
+# Phoenix Core
+
+**Rust developer preview 1 (A3/DP1) · 27 December 2026 · Source only.** The first Rust preview is now published as a separate, reviewed 42-file source tree. [Inspect the source and scope](previews/a3-dp1/) · [Build and local qualification guide](previews/a3-dp1/REPRODUCE.md) · [Credits and terms](previews/a3-dp1/CREDITS.md). The historical Phoenix Core 1.0 snapshot remains intact. No binaries, models, drivers, installers or generated device images are distributed.
 
 **Research update · Experiments 244–250.** On a Windows Ryzen 5 8645HS, the A3 device program reduced the wait for first text from 464.6 to 423.3 seconds on a synthetic 1,877-token request. The warm tool-result answer still failed. This research update contains no DP1 executable and changes no supported configuration. [Measurements, limits and credits](research/244-250.md) · [Project page](https://miraksalama.github.io/phoenix-core/)
 
@@ -8,13 +10,13 @@
 
 ## Rust-first development direction
 
-The next Phoenix Core runtime is being developed in Rust with hardware-aware scheduling and exact model, context and device admission. A3/DP1 is the current **locally qualified developer-preview candidate** for one Windows Ryzen 5 8645HS and Qwen2.5 0.5B Instruct Q4_K_M. Two clean host builds matched byte for byte; the isolated headless smoke delivered first text in 5.07 s and its warm follow-up in 2.43 s. Long-context latency and strict tool accuracy remain open.
+The next Phoenix Core runtime is being developed in Rust with hardware-aware scheduling and exact model, context and device admission. A3/DP1 is the current **published source-only developer preview** for one Windows Ryzen 5 8645HS and Qwen2.5 0.5B Instruct Q4_K_M. Two clean host builds matched byte for byte; the isolated headless smoke delivered first text in 5.07 s and its warm follow-up in 2.43 s. Long-context latency and strict tool accuracy remain open.
 
-[Development roadmap](ROADMAP.md) · [Silicon Lab: DP1 results](https://miraksalama.github.io/silicon-lab/results.html#rust-dp1)
+[A3/DP1 source](previews/a3-dp1/) · [Development roadmap](ROADMAP.md) · [Silicon Lab: DP1 results](https://miraksalama.github.io/silicon-lab/results.html#rust-dp1)
 
 ## Research update · 25 December 2026
 
-The local Rust RC12 candidate recorded nine passing worker rows and one Bionic desktop check. Bonsai 4B and full Phoenix AI verification remain open. The scoped LFM filler timings do not establish general chat accuracy. This page still describes the published 1.0 line. No new runtime release or change to defaults.
+The local Rust RC12 candidate recorded nine passing worker rows and one Bionic desktop check. Bonsai 4B and full Phoenix AI verification remain open. The scoped LFM filler timings do not establish general chat accuracy. This earlier update describes the published 1.0 line; DP1 is a separate source-only preview and changes no installed defaults.
 
 [Experiments 242–243](https://miraksalama.github.io/silicon-lab/results.html#delivery) · In four matched rounds, a staged worker delivered Qwen text to the Phoenix AI client callback 22.4% sooner than RC12. Full replies finished 6.1% sooner. Qwen scored 5/8 on both builds. This headless test does not verify window rendering or change installed apps.
 

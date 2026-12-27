@@ -2,6 +2,12 @@
 
 This is the Phoenix Core 1.0 source snapshot. The Phase 6 measurements remain available as historical evidence. Its offline policy tests and report can run independently of the AMD driver. The release workflow does not package model weights, installers, device binaries or a complete copy of any other application.
 
+## Rust developer preview 1 (A3/DP1)
+
+Published 27 December 2026 as the separately reviewed [42-file source subtree](previews/a3-dp1/) (Git tree `fb28ae6d171dee9ced05a80f0f3e602ad57de164`). The original Phoenix Core 1.0 snapshot and historical evidence remain intact. This publication is under the existing component-specific terms only; it grants no new Phoenix Core permission, repository-wide license, or additional rights over third-party material. Preserve the [credits](previews/a3-dp1/CREDITS.md), [Phoenix AI MIT license](previews/a3-dp1/Phoenix%20AI/LICENSE) and [Ryzen AI NPU Lab MIT notice](previews/a3-dp1/NOTICE-ryzenai-npu-lab.txt) for their covered components. Source visibility alone is not a general license or redistribution grant.
+
+The preview was locally qualified on one Windows Ryzen 5 8645HS, four NPU columns/16 tiles in Performance mode, and the exact Qwen2.5 0.5B Instruct Q4_K_M model. The [reproduction guide](previews/a3-dp1/REPRODUCE.md) documents externally supplied tools and model and local validation. It does not include or distribute executables, generated device artifacts, instructions, firmware, drivers, SDKs, model weights, locale data, private QA or validation state. A second machine and broader compatibility are follow-up work. The experimental 252 candidate is not included. This is not an installed-client or autonomous Agent release.
+
 ## Ternary Bonsai source
 
 The selected files in experiments 219–226 include the registered model readers, resident programs and kernel source. Experiments 032 and 050 supply common GGUF and attention code. Keep the Phoenix AI and Phoenix Core folders adjacent. The BionicData directory sits alongside their parent directory. The packer DLL and compiled device programs are excluded. Locally rebuilt native code must be independently verified before updating a build-specific hash. The public tree includes neither the private test environment nor an installer.

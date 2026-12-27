@@ -1,0 +1,7 @@
+/core/dense_b/currency_names.json
+/core/dev/
+/core/execution/target/
+/out/
+/run/
+/raw/
+__pycache__/
