@@ -10,6 +10,10 @@ Median time to first visible text in a staged Phoenix AI composer fell from 4.39
 
 Use **rust-v1.1.0**, source tree `a87b6c2f1190b900401e839fc182bd8536c8909e`. GitHub's automatic archives contain the entire repository. Supply your own checkpoint, driver and tools. [Component-specific terms](PUBLICATION.md) continue unchanged.
 
+## Liquid research · 2 January 2027
+
+[Single-chat and four-chat results](research/260-liquid.md) from three private Rust workers on the same Ryzen 5 8645HS. The 230M worker delivered 105.65–106.54 tokens/s after first text. Sharing vocabulary weights helped the four-chat experiment, but sequential Rust replies still finished sooner. Rust v1.1.0 remains the Qwen source release.
+
 ## Previous release · Rust v1.0.0 · Windows XDNA 1 · source-only developer release
 
 **[Get the reviewed 42-file source](https://github.com/MirakSalama/phoenix-core/tree/44b4526b89f2243c646e8c79e7b7143c4d879816/releases/rust-v1.0.0)** · [Build and validate](https://github.com/MirakSalama/phoenix-core/blob/44b4526b89f2243c646e8c79e7b7143c4d879816/releases/rust-v1.0.0/REPRODUCE.md) · [Experiment 256](research/253-256.md) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/results.html#rust-256) · [Credits](releases/rust-v1.0.0/CREDITS.md)

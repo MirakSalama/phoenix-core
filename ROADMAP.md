@@ -2,7 +2,7 @@
 
 [Project](https://miraksalama.github.io/phoenix-core/) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/results.html) · [Experiments 244–250](research/244-250.md)
 
-Updated 27 December 2026. [Phoenix Fusion Rust v1.1.0](https://github.com/MirakSalama/phoenix-core/tree/rust-v1.1.0/releases/rust-v1.1.0) is the current source-only release. [Rust v1.0.0 source](https://github.com/MirakSalama/phoenix-core/tree/44b4526b89f2243c646e8c79e7b7143c4d879816/releases/rust-v1.0.0) is published for one Windows configuration. [DP1](previews/a3-dp1/) and the original 1.0 snapshot remain intact. Existing terms apply. Compiled distribution remains unresolved.
+Updated 2 January 2027. [Phoenix Fusion Rust v1.1.0](https://github.com/MirakSalama/phoenix-core/tree/rust-v1.1.0/releases/rust-v1.1.0) is the current source-only release. [Rust v1.0.0 source](https://github.com/MirakSalama/phoenix-core/tree/44b4526b89f2243c646e8c79e7b7143c4d879816/releases/rust-v1.0.0) is published for one Windows configuration. [DP1](previews/a3-dp1/) and the original 1.0 snapshot remain intact. Existing terms apply. Compiled distribution remains unresolved.
 
 ## Current checkpoint
 
@@ -21,6 +21,10 @@ Rust v1 retains A3 arithmetic and 252 session ownership. The 254 scheduler picks
 ## Rust v1.1 qualification · Experiments 257–259
 
 [Bounded handoff and measured results](research/257-259.md). We qualified paired gate/up and SiLU on the regular staged composer. Median time to first visible text in a staged Phoenix AI composer fell from 4.399 to 4.092 s fresh and 2.165 to 2.045 s warm. One 1,067-token desktop pipe comparison measured 177.527 → 169.227 s to first text. Long prompts still take minutes. The down projection still uses a separate submission. Arbitrary command lists, new arithmetic formats and installed clients remain outside this release.
+
+## Rust v1.2 candidate · in development
+
+[Experiment 260 and follow-up Liquid measurements](research/260-liquid.md) cover separate development workers. The next release gate is one Rust entry point for the three measured Liquid paths and Qwen Fusion. Each profile needs its own verified program files, clean build instructions and comparison against the existing worker. Keep the previous release available throughout qualification.
 
 ## Next priorities
 
